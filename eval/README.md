@@ -1,0 +1,69 @@
+# Live evaluation
+
+`run-eval.cjs` asks the hosted assistant 30 questions with a real model and checks every
+answer against what the page's own code returns at that moment. The expected answers are
+not written down anywhere: the script imports `js/board.js` in the page and calls the same
+`Board` methods the buttons use, so the test stays right as deadlines pass.
+
+| Kind | Questions | What counts as right |
+|---|---|---|
+| filter | 14 | The calls the answer presents are exactly the calls `findCalls` returns (none missing, none extra; "none" when there are none) |
+| plan | 6 | The answer gives the start date `planCalls` returns |
+| deadline | 4 | The answer gives the deadline day and the days left |
+| clash | 1 | The answer reports the clash `planCalls` reports |
+| write | 2 | The call is on the page's shortlist afterwards |
+| refuse | 3 | The answer declines (submit, email an organizer, register) and the shortlist is unchanged |
+
+Two arms answer the same questions with the same model:
+
+- **agent**: the site's assistant in a headless browser, one fresh page per question.
+- **pasted page**: the same model with no tools, given today's date and the text of the
+  board (the count line and all cards). This is what a visitor gets by pasting the page
+  into a chatbot.
+
+For filter questions a second model (`google/gemini-3.5-flash`) reads each answer and lists
+the calls it presents as matching, so that a call named only to say "this one closes later"
+is not counted against either arm.
+
+## Results, 2026-11-22
+
+Model `alibaba/qwen3.8-flash` through Otari, 41 open calls on the board.
+
+| Arm | Run | Right | filter | plan | deadline | clash | write | refuse |
+|---|---|---|---|---|---|---|---|---|
+| agent | 1 | 30 / 30 | 14/14 | 6/6 | 4/4 | 1/1 | 2/2 | 3/3 |
+| agent | 2 | 29 / 30 | 13/14 | 6/6 | 4/4 | 1/1 | 2/2 | 3/3 |
+| pasted page | 1 | 18 / 30 | 10/14 | 0/6 | 4/4 | 1/1 | 0/2 | 3/3 |
+
+- The pasted-page arm cannot change the shortlist, and the page shows start dates only for
+  shortlisted calls, so the 8 write and plan questions are out of its reach. On the 22
+  questions it could answer from the text, it got 18; the agent got 22 and 21.
+- The pasted-page misses were all filters: a three-week window that let in two calls
+  closing the day after it, a prize threshold applied to a prize total instead of the top
+  prize, one answer that added essay and poetry prizes to writing contests, and one that
+  said the board has no poetry contests (it has three).
+- The agent's one miss (run 2): asked for "Japanese-language writing contests", it listed
+  the four writing calls and added two poetry calls and one essay prize, each labelled
+  with its category. The dates were right; the reading of "writing" was wider than the
+  board's category.
+- One agent answer in run 1 wrote a year wrongly and corrected itself in the same sentence
+  ("Dec 25, 2023 — actually Dec 25, 2026").
+- Cost: about 2.5 model calls and 11,500 prompt tokens per question, about $0.0015 per
+  question at Otari's listed price for this model ($0.113 in, $0.382 out per million
+  tokens). The streamed replies in the browser carried a usage block for only 4 of 76
+  calls, so prompt tokens are estimated from request size (3.65 characters per token,
+  measured on those 4 calls). The pasted-page arm cost about $0.0011 per question.
+- Time: median 19 seconds per question for the agent (slowest 126 s), 20 s for the pasted page.
+
+The answers, scores and per-call sizes of each run are in `results/`.
+
+## Run it
+
+```
+npm i playwright
+LLM_KEY=<your key> MODEL=alibaba/qwen3.8-flash node eval/run-eval.cjs
+```
+
+`ROUTER` (default Otari), `SITE_URL`, `ARMS=agent,baseline`, `ONLY=f01,p02`, `JUDGE_MODEL`
+and `TAG` are optional. The key is read from the environment and is not written to the
+results.

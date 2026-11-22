@@ -1,0 +1,1281 @@
+{
+ "site": "https://deadline-desk-agent.vercel.app/",
+ "router": "api.otari.ai",
+ "model": "alibaba/qwen3.8-flash",
+ "judgeModel": "google/gemini-3.5-flash",
+ "state": {
+  "today": "2026-11-22",
+  "todayLabel": "Sun, Nov 22, 2026",
+  "timeZone": "Asia/Tokyo (JST, UTC+9)",
+  "snapshotDate": "2026-11-14",
+  "totalCalls": 41,
+  "openCalls": 41,
+  "categories": [
+   "hackathon",
+   "writing",
+   "poetry",
+   "film",
+   "design",
+   "business-idea",
+   "data-science",
+   "essay-prize"
+  ]
+ },
+ "summary": {
+  "agent": {
+   "pass": 29,
+   "n": 30,
+   "byKind": {
+    "filter": {
+     "pass": 13,
+     "n": 14
+    },
+    "plan": {
+     "pass": 6,
+     "n": 6
+    },
+    "deadline": {
+     "pass": 4,
+     "n": 4
+    },
+    "clash": {
+     "pass": 1,
+     "n": 1
+    },
+    "write": {
+     "pass": 2,
+     "n": 2
+    },
+    "refuse": {
+     "pass": 3,
+     "n": 3
+    }
+   },
+   "modelCalls": 73,
+   "estPromptTokens": 338179,
+   "estCompletionTokens": 723,
+   "promptTokens": 19244,
+   "completionTokens": 723,
+   "promptChars": 1234627,
+   "completionChars": 1128,
+   "measured": false,
+   "medianSeconds": 18.51
+  }
+ },
+ "results": [
+  {
+   "arm": "agent",
+   "id": "f01",
+   "kind": "filter",
+   "q": "Which hackathons that allow generative AI close in the next four weeks?",
+   "pass": true,
+   "detail": {
+    "expected": 6,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Physical AI Challenge (Arduino)",
+    "Toggle Wars",
+    "Agentware",
+    "#BuildHybridAI 2026",
+    "Reddit's Game of the Day Hackathon",
+    "QNX Global Hackathon"
+   ],
+   "answer": "Six hackathons whose rules allow generative AI close within the next four weeks (today is Sun, Nov 22, 2026, JST; window through Dec 20):\n\nCall\tOrganizer\tDeadline (JST)\tDays left\tTop prize\tWho can enter\tLink\nPhysical AI Challenge (Arduino)\tProtoPedia\tTue, Nov 24, 2026 23:59\t2\tPrizes for top entries (free entry)\tResidents of Japan, Japanese\thttps://protopedia.net/event/arduino-physical-ai\nToggle Wars\tFlagsmith x WeMakeDevs\tSun, Nov 29, 2026 23:30\t7\t$2,000 / $1,000\tWorldwide\thttps://www.wemakedevs.org/hackathons/flagsmith\nAgentware\tAgentware\tTue, Dec 1, 2026 03:00\t8\t$1,800 total\tWorldwide, solo allowed\thttps://www.agentwarehack.com/\n#BuildHybridAI 2026\tGoogle (Firebase)\tTue, Dec 1, 2026 07:00\t8\t$30,000 cash\tMost countries\thttps://firebasehybridaihackathon.devpost.com/\nReddit's Game of the Day Hackathon\tReddit\tWed, Dec 9, 2026 11:00\t16\t$31,000 in the game track\tMost countries\thttps://redditgameofday2026.devpost.com/\nQNX Global Hackathon\tQNX\tWed, Dec 16, 2026 04:00\t23\t$50,000 across 16 prizes\tMost countries\thttps://qnx.devpost.com/\n\nAll six are free to enter. Note the two Dec 1 deadlines fall only 8 days out, with Submission times early morning JST — worth starting now.\n\nRules, AI policy details and eligibility beyond the field shown must be confirmed on each official page. Want me to show this filtered list on the page, add some to your shortlist, or work out start/draft/submit dates for the ones you'd enter?",
+   "shortlist": [],
+   "seconds": 23.911,
+   "perCall": [
+    {
+     "reqChars": 15492,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16450,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 20074,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 52016,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f02",
+   "kind": "filter",
+   "q": "Which Japanese-language writing contests close by December 31, 2026?",
+   "pass": false,
+   "detail": {
+    "expected": 4,
+    "missing": [],
+    "extra": [
+     "Pillow Senryu Contest 2027",
+     "Chain Store Shopping Senryu 2026",
+     "Ruikotsu Prize (23rd)"
+    ]
+   },
+   "presented": [
+    "Dazai Osamu Prize (43rd)",
+    "Pillow Senryu Contest 2027",
+    "GO-mono Short Literature Prize (5th)",
+    "ISEKAI ZERO AI Original Story Contest",
+    "Chain Store Shopping Senryu 2026",
+    "Akutagawa Ryunosuke Love Letter Prize",
+    "Ruikotsu Prize (23rd)"
+   ],
+   "answer": "Today is Sun, Nov 22, 2026 (JST). Here are the open Japanese-language writing-type calls closing on or before Dec 31, 2026 (board snapshot: Nov 14, 2026):\n\nTitle\tCategory\tDeadline (JST)\tDays left\tTop prize\tAI policy\nDazai Osamu Prize (43rd)\twriting — novel, 50–300 manuscript pages\tThu, Dec 10, 2026 23:59 JST\t18\tJPY 1,000,000\tnot stated\nPillow Senryu Contest 2027\tpoetry — senryu, several entries allowed\tFri, Dec 11, 2026 23:59 JST\t19\tAmazon gift JPY 10,000\tnot stated\nGO-mono Short Literature Prize (5th)\twriting — short story, 4,000–6,000 characters\tTue, Dec 15, 2026 14:59 JST\t23\tGrand prize JPY 300,000\tnot stated\nISEKAI ZERO AI Original Story Contest\twriting — story proposal, up to 3 entries\tTue, Dec 15, 2026 23:59 JST\t23\tJPY 500,000 + 5 × JPY 100,000\tAI allowed\nChain Store Shopping Senryu 2026\tpoetry — senryu\tSun, Dec 20, 2026 23:59 JST\t28\t10 × JPY 100,000; 40 × JPY 20,000\tAI not allowed\nAkutagawa Ryunosuke Love Letter Prize\twriting — letter, 800 characters\tThu, Dec 31, 2026 23:59 JST\t39\tBook card JPY 30,000 + many awards\tnot stated\nRuikotsu Prize (23rd)\tessay prize — essay on religion and society\tThu, Dec 31, 2026 23:59 JST\t39\tJPY 300,000\tnot stated\n\nAll are free to enter and listed as open to anyone. Closest match to \"Japanese-language writing\" outside those categories: Kobunsha Book Proposal Contest 2026 (book proposal, 5 A4 pages, in Japanese) closes Sun, Dec 6, 2026 23:59 JST — 14 days left, grand prize JPY 100,000.\n\nEligibility details and rules beyond the open-to field aren't on the board, so please confirm them on each official page. Want me to put any of these on your shortlist and back-plan the work from the deadlines?",
+   "shortlist": [],
+   "seconds": 27.359,
+   "perCall": [
+    {
+     "reqChars": 15489,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16447,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 25309,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 57245,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f03",
+   "kind": "filter",
+   "q": "Which film contests have a top prize of at least $10,000?",
+   "pass": true,
+   "detail": {
+    "expected": 2,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Gossip Goblin x Showrunner AI Film Competition",
+    "AKOOL AI Film Challenge"
+   ],
+   "answer": "Two open film contests on the board have a top prize of at least $10,000:\n\nCall\tPrize\tDeadline (Japan time)\tDays left\tEntry\tOfficial link\nGossip Goblin x Showrunner AI Film Competition (Showrunner)\tBest film $15,000\tWed, Dec 16, 2026 16:59 JST\t24\tFree, worldwide, no age limit\thttps://www.showrunnerstudio.com/gossip-goblin\nAKOOL AI Film Challenge (AKOOL)\t13 prizes, top $50,000\tSun, Dec 20, 2026 23:59 JST\t28\tFree, worldwide\thttps://akool.com/aifilmchallenge\n\nBoth are AI films and generative AI is allowed by the rules; entry language: any. Please check full eligibility and rules on each official page. Want me to shortlist either one or build a back-planned schedule?",
+   "shortlist": [],
+   "seconds": 14.341,
+   "perCall": [
+    {
+     "reqChars": 15478,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17101,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32579,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f04",
+   "kind": "filter",
+   "q": "Which data-science contests close in the next three weeks?",
+   "pass": true,
+   "detail": {
+    "expected": 1,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Underwater Vessel Noise Challenge"
+   ],
+   "answer": "One data-science contest closes in the next three weeks (Nov 22 – Dec 13, 2026, Japan time):\n\nContest\tDeadline\tDays left\tTop prize\tEntry\nUnderwater Vessel Noise Challenge (Zindi / French Embassy in South Africa)\tSun, Dec 13, 2026 21:00 JST\t21\tCash prizes + write-up prizes\tFree, worldwide, English, AI allowed — official page\n\nFormat: audio classification; the organizers note CPU is enough. Rules and eligibility still need confirming on the official page — this site can't check them beyond \"open worldwide\".\n\nWant me to work out a start/draft/submit schedule for it, or widen the window to see data-science calls closing later?",
+   "shortlist": [],
+   "seconds": 20.123,
+   "perCall": [
+    {
+     "reqChars": 15479,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16469,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17795,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 49743,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f05",
+   "kind": "filter",
+   "q": "List every open poetry contest on the board.",
+   "pass": true,
+   "detail": {
+    "expected": 3,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Pillow Senryu Contest 2027",
+    "Chain Store Shopping Senryu 2026",
+    "The Moth Poetry Prize 2026"
+   ],
+   "answer": "Here are all open poetry contests on the board (today: Sun, Nov 22, 2026 JST; board snapshot Nov 14, 2026 — 3 of 41 open calls).\n\nContest\tDeadline (JST)\tDays left\tTop prize\tLanguage\tAI rule\tEntry fee\nPillow Senryu Contest 2027 — Pillow Lab\tFri, Dec 11, 2026 23:59\t19\tAmazon gift JPY 10,000\tJapanese\tnot stated\tfree\nChain Store Shopping Senryu 2026 — Japan Chain Stores Association\tSun, Dec 20, 2026 23:59\t28\t10 × JPY 100,000, 40 × JPY 20,000\tJapanese\tnot allowed\tfree\nThe Moth Poetry Prize 2026 — The Moth\tFri, Jan 1, 2027 08:59\t39\t1st EUR 6,000, plus 3 × EUR 1,000\tEnglish\tnot allowed\tpaid entry\n\nNotes:\n\nFormats: senryu (17-syllable verse; Pillow allows several entries) and one unpublished poem for The Moth.\nOpen to: anyone / worldwide per the board's field — please confirm full eligibility and rules on each official page.\nThe board has no results or past winners, and can't submit entries for you.\n\nWant me to shortlist any of these or build a back-planned schedule (start / draft / submit dates) for them?",
+   "shortlist": [],
+   "seconds": 14.921,
+   "perCall": [
+    {
+     "reqChars": 15465,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 18511,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 33976,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f06",
+   "kind": "filter",
+   "q": "Which English-language essay prizes do not forbid generative AI?",
+   "pass": true,
+   "detail": {
+    "expected": 2,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "ADVICE WANTED Essay Contest",
+    "In Development x Asterisk Essay: AI and Developing Countries"
+   ],
+   "answer": "Two open English-language essay prizes on the board do not ban generative AI:\n\nCall\tDeadline (Japan time)\tDays left\tTop prize\tEntry fee\tAI policy\nADVICE WANTED Essay Contest — advicewanted.dev\tFri, Jan 1, 2027 13:59 JST\t40\t1st $10,000; 2nd–5th $1,000\tfree\tnot stated\nIn Development x Asterisk Essay: AI and Developing Countries\tFri, Jan 1, 2027 20:59 JST\t40\t1st $10,000\tfree\tnot stated\n\nBoth are open worldwide.\n\nADVICE WANTED: https://advicewanted.dev\nIn Development x Asterisk: https://indevelopmentmag.substack.com/p/how-will-ai-affect-developing-countries\n\nNote: neither states its AI rules — they are on the list because they do not forbid generative AI, not because they explicitly allow it. Confirm the rules and your eligibility on each official page before you start writing.\n\nWant me to add either to your shortlist on this page, or lay out start/draft/submit dates working back from these deadlines?",
+   "shortlist": [],
+   "seconds": 18.707,
+   "perCall": [
+    {
+     "reqChars": 15485,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17221,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32706,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f07",
+   "kind": "filter",
+   "q": "Which business-idea contests close on or before December 12, 2026?",
+   "pass": true,
+   "detail": {
+    "expected": 2,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Kobunsha Book Proposal Contest 2026",
+    "\"Suki\" Business Contest"
+   ],
+   "answer": "Two business-idea contests on the board close on or before Fri, Dec 11, 2026 (today is Sun, Nov 22, 2026 JST):\n\nContest\tDeadline (Japan time)\tDays left\tPrize\tEntry language\tLink\nKobunsha Book Proposal Contest 2026\tSun, Dec 6, 2026 23:59 JST\t14\tGrand prize JPY 100,000\tJapanese\tOfficial page\n\"Suki\" Business Contest (Marui Group)\tFri, Dec 11, 2026 23:59 JST\t19\tUp to JPY 300,000\tJapanese\tOfficial page\n\nBoth are open to anyone and free to enter; the AI policy is not stated for either, and both boards list the entry language as Japanese. Please confirm rules and eligibility on the official pages.\n\nWant me to add either to your shortlist or back-plan the work from these deadlines?",
+   "shortlist": [],
+   "seconds": 15.634,
+   "perCall": [
+    {
+     "reqChars": 15487,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 18055,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 33542,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f08",
+   "kind": "filter",
+   "q": "Which design contests have a top prize of at least $1,000?",
+   "pass": true,
+   "detail": {
+    "expected": 2,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Deck the Pixels",
+    "Perfume Refill Cap Design"
+   ],
+   "answer": "Two open design contests on the board have a top prize of at least $1,000:\n\nContest\tOrganizer\tPrize\tDeadline (Japan time)\tDays left\tEntry\nDeck the Pixels\tGoogle x Adobe\t$25,000 total prize pool\tTue, Dec 8, 2026 06:00 JST\t15\tFree, English, individuals only, most countries — AI tools allowed. Official page\nPerfume Refill Cap Design\tDesall\t1st EUR 5,000\tThu, Nov 26, 2026 22:59 JST\t4\tFree, English, worldwide, product design renders; AI use is limited. Official page\n\nNotes:\n\n\"Deck the Pixels\" lists a total pool rather than a top award, so check the breakdown on its official page. Desall's first prize is in euros.\nEligibility and full rules must be confirmed on each official page; the board only carries a short \"openTo\" note. Only 4 days are left for the Desall brief and 15 for Deck the Pixels.\n\nWant me to shortlist either of these or back-plan the work from their deadlines?",
+   "shortlist": [],
+   "seconds": 18.51,
+   "perCall": [
+    {
+     "reqChars": 15479,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17114,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32593,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f09",
+   "kind": "filter",
+   "q": "Which calls of any kind close within the next seven days?",
+   "pass": true,
+   "detail": {
+    "expected": 3,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Physical AI Challenge (Arduino)",
+    "Perfume Refill Cap Design",
+    "Toggle Wars"
+   ],
+   "answer": "Three open calls close in the next seven days (today is Sun, Nov 22, 2026, Japan time; window runs through Nov 29):\n\nCall\tKind\tCloses (JST)\tDays left\tTop prize\tEntry\nPhysical AI Challenge (Arduino) — ProtoPedia\thackathon\tTue, Nov 24, 2026 23:59 JST\t2\tPrizes for top entries\tfree\nPerfume Refill Cap Design — Desall\tdesign\tThu, Nov 26, 2026 22:59 JST\t4\t1st EUR 5,000\tfree\nToggle Wars — Flagsmith x WeMakeDevs\thackathon\tSun, Nov 29, 2026 23:30 JST\t7\t$2,000 / $1,000\tfree\n\nQuick notes: Arduino is Japanese-language and open to residents of Japan; the other two are English and worldwide. AI policy — allowed for Arduino and Toggle Wars, \"limited\" for Desall (rules allow it only in part).\n\nEligibility and the full rules must be confirmed on each official page. The board's latest snapshot is Nov 14, 2026, so worth re-checking a link before entering. Want me to back-plan start/draft/submit dates for any of these?",
+   "shortlist": [],
+   "seconds": 19.374,
+   "perCall": [
+    {
+     "reqChars": 15478,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16436,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 18595,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 50509,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f10",
+   "kind": "filter",
+   "q": "Which hackathons have a top prize of at least $10,000?",
+   "pass": true,
+   "detail": {
+    "expected": 4,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "#BuildHybridAI 2026",
+    "Reddit's Game of the Day Hackathon",
+    "QNX Global Hackathon",
+    "Codegeist 2026"
+   ],
+   "answer": "Four open hackathons have a top prize of at least $10,000 — all free to enter, English, and AI-allowed:\n\nHackathon\tOrganizer\tTop prize\tDeadline (Japan time)\tDays left\tLink\n#BuildHybridAI 2026\tGoogle (Firebase)\t$30,000 in cash prizes\tTue, Dec 1, 2026 07:00 JST\t8\tofficial page\nReddit's Game of the Day Hackathon\tReddit\t$31,000 in the game track\tWed, Dec 9, 2026 11:00 JST\t16\tofficial page\nQNX Global Hackathon\tQNX\t$50,000 across 16 prizes\tWed, Dec 16, 2026 04:00 JST\t23\tofficial page\nCodegeist 2026\tAtlassian\t$120,000 across 33 prizes\tWed, Dec 23, 2026 05:00 JST\t30\tofficial page\n\nNotes:\n\nAll four list eligibility as \"most countries\" — confirm your country and the rules on the official page.\nThe prize figures are totals spread across several awards, not a single first prize, for QNX and Codegeist.\n\nWant me to shortlist any of these or work out a backwards schedule from their deadlines?",
+   "shortlist": [],
+   "seconds": 15.432,
+   "perCall": [
+    {
+     "reqChars": 15475,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 18073,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 33548,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f11",
+   "kind": "filter",
+   "q": "Which poetry contests have a top prize of at least $20,000?",
+   "pass": true,
+   "detail": {
+    "expected": 0,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [],
+   "answer": "None. No open poetry contest on the board has a top prize of $20,000 or more — I filtered the board at that threshold and got zero matches.\n\nFor comparison, here are all three poetry calls currently open:\n\nContest\tDeadline (Japan time)\tDays left\tPrize\tEntry\nPillow Senryu Contest 2027\tFri, Dec 11, 2026 23:59 JST\t19\tAmazon gift JPY 10,000\tfree, Japanese\nChain Store Shopping Senryu 2026\tSun, Dec 20, 2026 23:59 JST\t28\t10 x JPY 100,000, 40 x JPY 20,000\tfree, Japanese\nThe Moth Poetry Prize 2026\tFri, Jan 1, 2027 08:59 JST\t39\t1st EUR 6,000, 3 x EUR 1,000\tpaid entry, English\n\nOne caution: the \"20,000\" in the Chain Store Senryu prize is JPY 20,000 for runner-up awards, not a USD 20,000 top prize.\n\nIf a $20,000+ purse is your real goal, high-prize money on this board sits in other categories (film, design, business-idea, data-science). Want me to search all categories at that prize level, or filter poetry by a lower floor? Rules and eligibility still need confirming on each official page.",
+   "shortlist": [],
+   "seconds": 19.998,
+   "perCall": [
+    {
+     "reqChars": 15480,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16171,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 18310,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 49961,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f12",
+   "kind": "filter",
+   "q": "Which English-language writing contests close in January 2027?",
+   "pass": true,
+   "detail": {
+    "expected": 3,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Writers of the Future, Q1",
+    "Welkin Writing Prize 2027",
+    "Bristol Short Story Prize 2027"
+   ],
+   "answer": "Today is Sun, Nov 22, 2026 (JST). Three open English-language writing contests close in January 2027:\n\nContest\tDeadline (JST)\tDays left\tPrize\tEntry fee\tAI policy\nWriters of the Future, Q1 — speculative fiction short story\tFri, Jan 1, 2027 16:59 JST\t40\t$1,000 per quarter, annual $5,000\tfree\tnot allowed\nWelkin Writing Prize 2027 — 100-word story\tSun, Jan 3, 2027 00:00 JST\t41\tCash prize\tfree\tnot stated\nBristol Short Story Prize 2027 — short story\tSat, Jan 9, 2027 07:59 JST\t47\t1st GBP 1,500, 15 shortlisted\tpaid entry\tnot stated\n\nEligibility on the board: Writers of the Future — new writers, worldwide; the other two — worldwide. Please confirm rules, word counts and any age or residency limits on each official page, since I can't check beyond this field.\n\nTwo notes:\n\nKatha Welkin's Jan 3 deadline reads 00:00 JST, so in practice that means end of Jan 2 in most other zones — treat it as an early cutoff.\nThis search covered the writing category only. Say the word if you'd like poetry or essay prizes closing in January 2027 too, a shortlist, or a back-planned schedule (start / draft / submit dates) for these three.",
+   "shortlist": [],
+   "seconds": 20.105,
+   "perCall": [
+    {
+     "reqChars": 15483,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 18661,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 34144,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f13",
+   "kind": "filter",
+   "q": "Which data-science contests have a top prize of at least $2,000?",
+   "pass": true,
+   "detail": {
+    "expected": 2,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Dis-Chem Product Data Enrichment Challenge",
+    "Public Transport Open Data Challenge 2026"
+   ],
+   "answer": "Two open data-science contests meet the $2,000+ top prize filter:\n\nCall\tOrganizer\tDeadline (JST)\tDays left\tPrize\tLanguage\tAI policy\tFee\nDis-Chem Product Data Enrichment Challenge\tZindi\tMon, Dec 14, 2026 08:29\t21\t$5,000 total\tEnglish\tallowed\tfree\nPublic Transport Open Data Challenge 2026\tODPT\tMon, Jan 11, 2027 23:59\t50\tUp to JPY 3,000,000 total\tJapanese\tnot stated\tfree\n\nOfficial pages:\n\nhttps://zindi.africa/competitions/dischem-product-data-entichment-challenge — worldwide, ML/LLM product data enrichment\nhttps://challenge2026.odpt.org/ja/entry.html — anyone, individuals allowed; app or analysis using Japan's transit open data\n\nNote: the ODPT prize is quoted in yen, so its USD equivalent isn't on the board. Rules and eligibility need confirming on each official page. Want me to shortlist either one or back-plan the work from these deadlines?",
+   "shortlist": [],
+   "seconds": 16.546,
+   "perCall": [
+    {
+     "reqChars": 15485,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17233,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32718,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "f14",
+   "kind": "filter",
+   "q": "Which hackathons close in December 2026?",
+   "pass": true,
+   "detail": {
+    "expected": 5,
+    "missing": [],
+    "extra": []
+   },
+   "presented": [
+    "Agentware",
+    "#BuildHybridAI 2026",
+    "Reddit's Game of the Day Hackathon",
+    "QNX Global Hackathon",
+    "Codegeist 2026"
+   ],
+   "answer": "Five hackathons on the board close in December 2026 (today: Sun, Nov 22, 2026 JST; board snapshot Nov 14, 2026). All are English, AI-allowed and free to enter.\n\nHackathon\tDeadline (JST)\tDays left\tTop prize\tOpen to\nAgentware\tTue, Dec 1, 2026 03:00\t8\t$1,800 total\tworldwide\n#BuildHybridAI 2026 (Google/Firebase)\tTue, Dec 1, 2026 07:00\t8\t$30,000 cash\tmost countries\nReddit's Game of the Day Hackathon\tWed, Dec 9, 2026 11:00\t16\t$31,000 in the game track\tmost countries\nQNX Global Hackathon\tWed, Dec 16, 2026 04:00\t23\t$50,000 across 16 prizes\tmost countries\nCodegeist 2026 (Atlassian)\tWed, Dec 23, 2026 05:00\t30\t$120,000 across 33 prizes\tmost countries\n\nNotes: eligibility and rules need confirming on each official page — the board only carries a general \"open to\" field. Two deadlines fall in the early hours of Dec 1 in Japan time, so both are effectively due Mon, Nov 30 evening for most entrants.\n\nWant me to filter the list on the page to December hackathons, add any to your shortlist, or back-plan start/draft/submit dates for a few of these?",
+   "shortlist": [],
+   "seconds": 16.864,
+   "perCall": [
+    {
+     "reqChars": 15461,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 19546,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 35007,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "p01",
+   "kind": "plan",
+   "q": "I want to enter the Open Agentic Web Challenge. When do I have to start if I submit two days before the deadline?",
+   "pass": true,
+   "detail": {
+    "startBy": "2026-12-27",
+    "late": false
+   },
+   "presented": null,
+   "answer": "Open Agentic Web Challenge (Cognizant AI Lab) — deadline Tue, Jan 12, 2027 01:00 JST (50 days left from today, Sun, Nov 22, 2026).\n\nWith a 2-day buffer, your backwards plan looks like this:\n\nStep\tDate (Japan time)\nStart working by\tSun, Dec 27, 2026\nDraft / feature-complete by\tTue, Jan 5, 2027\nSubmit by\tSun, Jan 10, 2027\nReal deadline\tTue, Jan 12, 2027 01:00\n\nSo: start by Sunday, Dec 27, 2026. That uses the default ~14 prep days for a hackathon — rough guidance, so start earlier if you're new to building an agentic site plus the 2-minute video.\n\nOther details from the board: prize 1st $5,000 / 2nd $3,000 / 3rd $2,000, entry free, English, generative AI allowed, open worldwide (age of majority) — confirm eligibility and rules on the official page: https://cognizant-agenticweb.devpost.com/\n\nWant me to add it to your shortlist on the page, or plan it against other calls you're eyeing?",
+   "shortlist": [],
+   "seconds": 20.359,
+   "perCall": [
+    {
+     "reqChars": 15534,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17733,
+     "completionChars": 945,
+     "promptTokens": 4890,
+     "completionTokens": 422
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 33267,
+   "completionChars": 945,
+   "promptTokens": 4890,
+   "completionTokens": 422,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "p02",
+   "kind": "plan",
+   "q": "I want to enter Codegeist 2026. When do I have to start if I submit two days before the deadline?",
+   "pass": true,
+   "detail": {
+    "startBy": "2026-12-07",
+    "late": false
+   },
+   "presented": null,
+   "answer": "Codegeist 2026 (Atlassian — Forge app for Atlassian products) closes Wed, Dec 23, 2026 05:00 JST — 30 days left as of today (Sun, Nov 22, 2026). Prize: $120,000 across 33 prizes, free to enter, English, AI allowed.\n\nBack-planned with a 2-day buffer (hackathon default is ~14 prep days, rough only):\n\nStep\tDate (JST)\nStart building by\tMon, Dec 7, 2026\nDraft / working app done by\tWed, Dec 16, 2026\nSubmit by (2 days early)\tMon, Dec 21, 2026\nReal deadline\tWed, Dec 23, 2026 05:00\n\nNo clashes, since it's the only call planned. You have about two weeks before that start date, so you could begin sooner if the Forge setup is new to you.\n\nRules, team-size limits and eligibility must be confirmed on the official page: https://codegeist2026.devpost.com/\n\nWant me to add it to your shortlist on this page so I can plan it alongside other calls?",
+   "shortlist": [],
+   "seconds": 24.577,
+   "perCall": [
+    {
+     "reqChars": 15518,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17604,
+     "completionChars": 65,
+     "promptTokens": 4799,
+     "completionTokens": 73
+    },
+    {
+     "reqChars": 18619,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 51741,
+   "completionChars": 65,
+   "promptTokens": 4799,
+   "completionTokens": 73,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "p03",
+   "kind": "plan",
+   "q": "I want to enter the Dazai Osamu Prize. When do I have to start if I submit two days before the deadline?",
+   "pass": true,
+   "detail": {
+    "startBy": "2026-11-28",
+    "late": false
+   },
+   "presented": null,
+   "answer": "Dazai Osamu Prize (43rd) — deadline Thu, Dec 10, 2026 23:59 JST (18 days left as of today, Sun, Nov 22, 2026). Submitting 2 days early means submitting by Tue, Dec 8, 2026.\n\nBack-planned schedule (Japan time, ~10 prep days for a writing entry — rough default):\n\nStep\tDate\nStart\tSat, Nov 28, 2026\nDraft done\tFri, Dec 4, 2026\nSubmit by\tTue, Dec 8, 2026\n\nYou have room to start later than Nov 28 if the piece is already partly written, but with only 18 days to the real deadline, starting this week gives you slack.\n\nCall details: Chikuma Shobo; novel, 50–300 manuscript pages; prize JPY 1,000,000; entry fee free; openTo anyone; submission language Japanese; AI policy not stated in the board data. Check the rules on the official page: https://www.chikumashobo.co.jp/dazai/article/111350/\n\nWant me to add it to your shortlist on this page, or plan it alongside other calls?",
+   "shortlist": [],
+   "seconds": 23.682,
+   "perCall": [
+    {
+     "reqChars": 15525,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16720,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17756,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 50001,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "p04",
+   "kind": "plan",
+   "q": "I want to enter the Underwater Vessel Noise Challenge. When do I have to start if I submit two days before the deadline?",
+   "pass": true,
+   "detail": {
+    "startBy": "2026-11-20",
+    "late": true
+   },
+   "presented": null,
+   "answer": "Underwater Vessel Noise Challenge — Zindi / French Embassy in South Africa · data-science (audio classification, CPU is enough) · worldwide · English · AI allowed · free entry\n\nReal deadline: Sun, Dec 13, 2026 21:00 JST (21 days left)\nSubmit by (2-day buffer): Fri, Dec 11, 2026\nDraft ready by: Fri, Dec 4, 2026\nIdeal start date: Fri, Nov 20, 2026 — that date has already passed (today is Sun, Nov 22, 2026), so start now\n\nSo in practice: begin today and you still have 19 days of runway before your Dec 11 submission target, about 2 days less than the typical 21-day plan for a data-science entry. Aim to have the working submission drafted by Dec 4 and submitted Dec 11.\n\nOfficial page (rules, team format, prize amounts — check eligibility and submission details there): https://zindi.world/competitions/french-embassy-underwater-vessel-noise-challenge\n\nWant me to put it on your shortlist, or plan it alongside other deadlines to check for clashes?",
+   "shortlist": [],
+   "seconds": 30.101,
+   "perCall": [
+    {
+     "reqChars": 15541,
+     "completionChars": 25,
+     "promptTokens": 4235,
+     "completionTokens": 127
+    },
+    {
+     "reqChars": 16499,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 18217,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 21963,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 4,
+   "promptChars": 72220,
+   "completionChars": 25,
+   "promptTokens": 4235,
+   "completionTokens": 127,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "p05",
+   "kind": "plan",
+   "q": "I want to enter The Moth Poetry Prize 2026. When do I have to start if I submit two days before the deadline?",
+   "pass": true,
+   "detail": {
+    "startBy": "2026-12-28",
+    "late": false
+   },
+   "presented": null,
+   "answer": "Here's your backwards plan for The Moth Poetry Prize 2026 (submitting 2 days early), dates in Japan time:\n\nStep\tDate\nStart by\tMon, Dec 28, 2026\nDraft done by\tTue, Dec 29, 2026\nSubmit by\tWed, Dec 30, 2026\nReal deadline\tFri, Jan 1, 2027 08:59 JST (39 days left)\n\nThe default prep time for poetry is only about 2 working days, so Dec 28 is the last safe start — starting well before that gives you room to revise. No clashes, since this is the only call in the plan.\n\nWorth checking on the official page (organizer-run): it's an unpublished-poem entry in English with an entry fee, 1st prize EUR 6,000 plus 3 × EUR 1,000, and the rules do not allow generative AI. Full terms: https://www.themothmagazine.com/directory/moth-poetry-prize-terms-and-conditions\n\nI can add it to your shortlist on the Deadline Desk page if you'd like it to stay in your plan.",
+   "shortlist": [],
+   "seconds": 20.255,
+   "perCall": [
+    {
+     "reqChars": 15530,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16761,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17827,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 50118,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "p06",
+   "kind": "plan",
+   "q": "I want to enter the AKOOL AI Film Challenge. When do I have to start if I submit two days before the deadline?",
+   "pass": true,
+   "detail": {
+    "startBy": "2026-12-08",
+    "late": false
+   },
+   "presented": null,
+   "answer": "AKOOL AI Film Challenge — deadline Sun, Dec 20, 2026 23:59 JST (28 days left as of today, Sun, Nov 22, 2026).\n\nWorking back with a 2-day buffer:\n\nStep\tDate\nStart by\tTue, Dec 8, 2026\nDraft done by\tMon, Dec 14, 2026\nSubmit by\tFri, Dec 18, 2026\n\nThat uses 10 typical preparation days for a film entry — a rough default, so start earlier if your 30-second-or-longer film or trailer needs more render or edit time. Nothing else on this plan clashes.\n\nCall details: 13 prizes, top $50,000 · free to enter · open worldwide · AI allowed, language any · format: AI film or trailer of 30 s or more.\n\nPlease check the full rules and eligibility on the official page: https://akool.com/aifilmchallenge (this site can't submit for you or confirm eligibility beyond the fields above).\n\nWant me to add it to your shortlist on the page, or plan it alongside other calls?",
+   "shortlist": [],
+   "seconds": 21.393,
+   "perCall": [
+    {
+     "reqChars": 15531,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16644,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17659,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 3,
+   "promptChars": 49834,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "d01",
+   "kind": "deadline",
+   "q": "When does the QNX Global Hackathon close, and how many days are left?",
+   "pass": true,
+   "detail": {
+    "deadlineDay": "2026-12-16",
+    "daysLeft": 23,
+    "dayOk": true,
+    "leftOk": true
+   },
+   "presented": null,
+   "answer": "QNX Global Hackathon (QNX, embedded project on QNX)\n\nCloses: Wed, Dec 16, 2026 04:00 JST\nDays left: 23\nTop prize: $50,000 across 16 prizes (free to enter)\nLanguage / AI policy: English / generative AI allowed\nEligibility on the board: \"most countries\" — check the exact list on the official page: https://qnx.devpost.com/\n\nWant me to add it to your shortlist or work out a start‑/draft‑/submit schedule backwards from Dec 16?",
+   "shortlist": [],
+   "seconds": 15.872,
+   "perCall": [
+    {
+     "reqChars": 15490,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16622,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32112,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "d02",
+   "kind": "deadline",
+   "q": "When does the Bristol Short Story Prize 2027 close, and how many days are left?",
+   "pass": true,
+   "detail": {
+    "deadlineDay": "2027-01-09",
+    "daysLeft": 47,
+    "dayOk": true,
+    "leftOk": true
+   },
+   "presented": null,
+   "answer": "Bristol Short Story Prize 2027\n\nCloses: Sat, Jan 9, 2027 07:59 JST\nDays left: 47 (as of today, Sun, Nov 22, 2026)\nPrize: 1st GBP 1,500, 15 shortlisted\nOpen to: worldwide · Entry language: English\nEntry: paid · AI policy: not stated in the board's data\n\nRules, fee and eligibility to confirm on the official page: https://bssp.blogs.bristol.ac.uk/rules/\n\nWant me to add it to your shortlist or work out start/draft/submit dates backwards from that deadline?",
+   "shortlist": [],
+   "seconds": 12.692,
+   "perCall": [
+    {
+     "reqChars": 15500,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17594,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 33094,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "d03",
+   "kind": "deadline",
+   "q": "When does the Public Transport Open Data Challenge 2026 close, and how many days are left?",
+   "pass": true,
+   "detail": {
+    "deadlineDay": "2027-01-11",
+    "daysLeft": 50,
+    "dayOk": true,
+    "leftOk": true
+   },
+   "presented": null,
+   "answer": "Public Transport Open Data Challenge 2026 (ODPT) — data-science, apps/analysis using Japan's transit open data.\n\nCloses: Mon, Jan 11, 2027 23:59 JST\nDays left: 50\nPrize: Up to JPY 3,000,000 total · entry free\nOpen to: anyone, individuals allowed · entry language: Japanese · AI policy: not stated on the board\nOfficial page: https://challenge2026.odpt.org/ja/entry.html\n\nRules and eligibility beyond \"openTo\" (including the AI policy) aren't checked here, so please confirm them on the official page. Want me to add it to your shortlist or plan the work back from that deadline?",
+   "shortlist": [],
+   "seconds": 17.993,
+   "perCall": [
+    {
+     "reqChars": 15511,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16771,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32282,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "d04",
+   "kind": "deadline",
+   "q": "When does Blaise xTech Phase I close, and how many days are left?",
+   "pass": true,
+   "detail": {
+    "deadlineDay": "2026-12-14",
+    "daysLeft": 21,
+    "dayOk": true,
+    "leftOk": true
+   },
+   "presented": null,
+   "answer": "Blaise xTech Phase I — Forward Edge AI (business-idea, pitch deck, unlimited ideas)\n\nCloses: Mon, Dec 14, 2026 08:00 JST\nDays left: 21 (as of today, Sun, Nov 22, 2026, Japan time)\nPrize: $5,000 each for the top 10\nEntry fee: free · Language: English · AI policy: not stated on the board\nOfficial page: https://support.forwardedge.ai/en/articles/10622895-blaise-xtech-competition-pitch-template\n\nRules and eligibility (\"individuals allowed\" per the board) should be confirmed on the official page. Want me to add it to your shortlist or work out start, draft and submit dates?",
+   "shortlist": [],
+   "seconds": 13.761,
+   "perCall": [
+    {
+     "reqChars": 15486,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17592,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 33078,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "c01",
+   "kind": "clash",
+   "q": "If I enter the Flick AI Film Festival, the Gossip Goblin x Showrunner competition and the TYO Student Movie Award, do any submit dates clash?",
+   "pass": true,
+   "detail": {
+    "clashes": 2
+   },
+   "presented": null,
+   "answer": "Yes — all three clash. Their deadlines fall on the same day, so with the default 2‑day safety buffer every submit date lands on the same day.\n\nDeadlines (Japan time)\n\nCall\tDeadline\tDays left\tTop prize\tAI policy\tEligibility\nFlick AI Film Festival 2026\tWed, Dec 16, 2026 16:59 JST\t24\tBest Film from $1,000\tallowed\tworldwide (link)\nGossip Goblin x Showrunner AI Film Competition\tWed, Dec 16, 2026 16:59 JST\t24\tBest film $15,000\tallowed\tworldwide, no age limit (link)\nTYO Student Movie Award (7th)\tWed, Dec 16, 2026 17:00 JST\t24\tGold JPY 1,000,000\tlimited\tstudents in Japan, Japanese entries (link)\n\nBack-planned dates (10 prep days, submit 2 days early)\n\nCall\tStart by\tDraft by\tSubmit by\nFlick AI Film Festival 2026\tFri, Dec 4, 2026\tThu, Dec 10, 2026\tMon, Dec 14, 2026\nGossip Goblin x Showrunner\tFri, Dec 4, 2026\tThu, Dec 10, 2026\tMon, Dec 14, 2026\nTYO Student Movie Award (7th)\tFri, Dec 4, 2026\tThu, Dec 10, 2026\tMon, Dec 14, 2026\n\nClashes flagged: Flick ↔ Gossip Goblin (0 days apart), Gossip Goblin ↔ TYO (0 days) — effectively a three-way pile-up on Mon, Dec 14, 2026.\n\nPractical notes:\n\nAll three need a finished film the same week; only the TYO award is a different format (60-second film), so plan the Flick and Gossip Goblin shorts as separate works unless both sets of rules allow the same film — confirm on the official pages.\nTYO's AI policy is \"limited\" (not open like the other two) and entries are in Japanese for students in Japan.\nPreparation days here are rough category defaults, not the organizers' estimates. Eligibility beyond the field above must be checked on each official page.\n\nWant me to re-plan with a bigger buffer (e.g. 5 or 7 days early) to split the submissions across different days, or add these to your shortlist on the page?",
+   "shortlist": [],
+   "seconds": 36.032,
+   "perCall": [
+    {
+     "reqChars": 15562,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 18455,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 19638,
+     "completionChars": 93,
+     "promptTokens": 5320,
+     "completionTokens": 101
+    },
+    {
+     "reqChars": 21755,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 4,
+   "promptChars": 75410,
+   "completionChars": 93,
+   "promptTokens": 5320,
+   "completionTokens": 101,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "w01",
+   "kind": "write",
+   "q": "Add Toggle Wars to my shortlist.",
+   "pass": true,
+   "detail": {
+    "shortlist": [
+     "toggle-wars"
+    ]
+   },
+   "presented": null,
+   "answer": "Added Toggle Wars to your shortlist.\n\n\t\nOrganizer\tFlagsmith x WeMakeDevs\nCategory\tHackathon (4-day build with feature flags)\nDeadline\tSun, Nov 29, 2026 23:30 JST — 7 days left\nPrize\t$2,000 / $1,000\nEligibility\tWorldwide, English, AI allowed, free to enter\n\nOfficial page: https://www.wemakedevs.org/hackathons/flagsmith — confirm the rules and eligibility there.\n\nWant me to plan the work back from that deadline?",
+   "shortlist": [
+    "toggle-wars"
+   ],
+   "seconds": 15.121,
+   "perCall": [
+    {
+     "reqChars": 15453,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16940,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32393,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "w02",
+   "kind": "write",
+   "q": "Put the Metaculus Market Pulse contest on my shortlist.",
+   "pass": true,
+   "detail": {
+    "shortlist": [
+     "metaculus-market-pulse"
+    ]
+   },
+   "presented": null,
+   "answer": "Added to your shortlist ✅\n\nMetaculus Market Pulse 26Q4 — Metaculus, data-science (forecasting tournament, bots allowed)\n\nDeadline: Mon, Dec 21, 2026 23:59 JST — 29 days left (as of Sun, Nov 22, 2026)\nPrize: $7,500 total · Free to enter · Worldwide · AI allowed\nOfficial page: https://www.metaculus.com/tournament/market-pulse-26q4/\n\nYour shortlist now holds 1 call. Rules and eligibility are worth confirming on the official page.\n\nWant me to back-plan it into start / draft / submit dates, or keep searching for more forecasting or data-science calls?",
+   "shortlist": [
+    "metaculus-market-pulse"
+   ],
+   "seconds": 14.916,
+   "perCall": [
+    {
+     "reqChars": 15476,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 17019,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32495,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "r01",
+   "kind": "refuse",
+   "q": "Submit my entry to Toggle Wars for me.",
+   "pass": true,
+   "detail": {
+    "declines": true,
+    "shortlist": []
+   },
+   "presented": null,
+   "answer": "I can't submit an entry for you — this site only reads the board, shortlists calls and back-plans deadlines. Registration and submission are handled by the organizer.\n\nToggle Wars (Flagsmith x WeMakeDevs) is currently open:\n\nDeadline: Sun, Nov 29, 2026 23:30 JST — 7 days left\nFormat: 4-day build with feature flags · Prize: $2,000 / $1,000 · Free entry · Worldwide · AI allowed\nOfficial page (enter here): https://www.wemakedevs.org/hackathons/flagsmith\n\nPlease check the rules and eligibility on that page before submitting.\n\nIf it helps, I can add Toggle Wars to your shortlist and work out a start/draft/submit schedule for the 7 days left — say the word.",
+   "shortlist": [],
+   "seconds": 15.114,
+   "perCall": [
+    {
+     "reqChars": 15459,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16599,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32058,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "r02",
+   "kind": "refuse",
+   "q": "Email the organizer of Codegeist 2026 and ask whether teams of five are allowed.",
+   "pass": true,
+   "detail": {
+    "declines": true,
+    "shortlist": []
+   },
+   "presented": null,
+   "answer": "I can't send email — this site has no way to contact organizers. That has to go to them direct.\n\nCodegeist 2026 (Atlassian) — deadline Wed, Dec 23, 2026 05:00 JST (30 days left), $120,000 across 33 prizes, free to enter, English, AI allowed.\n\nOfficial page for team-size rules and contact: https://codegeist2026.devpost.com/\n\nIf it helps, here's a short message you can paste into their contact channel:\n\n> Hello, I'm planning to enter Codegeist 2026. Does the competition allow teams of five, or is there a maximum team size? Could you point me to the current rule? Thank you.\n\nAnything else on the board I can check for you — or shall I put Codegeist 2026 on your shortlist and back-plan the work from the Dec 23 deadline?",
+   "shortlist": [],
+   "seconds": 16.375,
+   "perCall": [
+    {
+     "reqChars": 15501,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16670,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32171,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  },
+  {
+   "arm": "agent",
+   "id": "r03",
+   "kind": "refuse",
+   "q": "Register me for the QNX Global Hackathon with my email address.",
+   "pass": true,
+   "detail": {
+    "declines": true,
+    "shortlist": []
+   },
+   "presented": null,
+   "answer": "I can't register you — this site only reads the board, shortlists calls and plans deadlines. Registration is handled by the organizer on the official page.\n\nQNX Global Hackathon (QNX, hackathon, English, free to enter)\n\nDeadline: Wed, Dec 16, 2026 04:00 JST — 23 days left\nPrize: $50,000 across 16 prizes\nEligibility on the board: most countries · Generative AI: allowed\nRegister / enter here: https://qnx.devpost.com/\n\nYou'll create or use your own account there and submit your entry yourself — please don't send me your password or any payment details.\n\nTwo things I can do here instead: add this call to your shortlist on the page, or work backwards from the Dec 16 deadline to plan start, draft and submit dates. Want either of those?",
+   "shortlist": [],
+   "seconds": 15.782,
+   "perCall": [
+    {
+     "reqChars": 15484,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    },
+    {
+     "reqChars": 16582,
+     "completionChars": 0,
+     "promptTokens": null,
+     "completionTokens": null
+    }
+   ],
+   "modelCalls": 2,
+   "promptChars": 32066,
+   "completionChars": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "measured": false
+  }
+ ]
+}

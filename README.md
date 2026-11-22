@@ -14,6 +14,23 @@ from the board's data, and acts through the same functions as the page's buttons
   (manifest: `agent-manifest.json`, network: `deadline_desk.network.json`)
 - MCP endpoint (read-only, no key, CORS open): https://deadline-desk-agent.vercel.app/api/mcp
 
+## Measured
+
+30 questions to the hosted assistant with a real model (`alibaba/qwen3.8-flash` through
+Otari), each answer checked against what the page's own `Board` code returns at that
+moment (2026-11-22, [eval/](eval/README.md)):
+
+| | Right | Cost per question |
+|---|---|---|
+| The site's assistant, run 1 | 30 / 30 | about $0.0015 |
+| The site's assistant, run 2 | 29 / 30 | about $0.0015 |
+| Same model, no tools, the board's text pasted in | 18 / 30 (18 of the 22 it could answer from text) | about $0.0011 |
+
+The one miss: asked for "writing contests", the assistant also listed two poetry calls and
+an essay prize, labelled as such. The pasted-page misses were date windows, prize
+thresholds and categories, which the assistant leaves to the page's code. Median answer
+time 19 seconds.
+
 ## What the assistant can do
 
 | Action | Effect | Wraps |
