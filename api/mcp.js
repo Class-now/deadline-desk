@@ -11,7 +11,7 @@ import { CALLS, CATEGORIES, SNAPSHOT_DATE } from "../js/calls-data.js";
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DAY = 86400000;
 const JST_OFFSET = 9 * 3600000;
-const SITE = "https://deadline-desk-agent.vercel.app/";
+const SITE = "https://deadline-desk-agent.pages.dev/";
 
 const FILTER_PROPERTIES = {
   category: { type: "string", enum: ["any", ...CATEGORIES], description: "Kind of call. Default any." },

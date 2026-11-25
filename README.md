@@ -9,10 +9,10 @@ The page has an embedded assistant built with the
 Worldwide Agentic Web MVP spec. It runs in your browser on your own LLM key, answers only
 from the board's data, and acts through the same functions as the page's buttons.
 
-- Live site: https://deadline-desk-agent.vercel.app/
-- Network URL (what another agent site puts in its `tools`): https://deadline-desk-agent.vercel.app/deadline_desk
+- Live site: https://deadline-desk-agent.pages.dev/
+- Network URL (what another agent site puts in its `tools`): https://deadline-desk-agent.pages.dev/deadline_desk
   (manifest: `agent-manifest.json`, network: `deadline_desk.network.json`)
-- MCP endpoint (read-only, no key, CORS open): https://deadline-desk-agent.vercel.app/api/mcp
+- MCP endpoint (read-only, no key, CORS open): https://deadline-desk-agent.pages.dev/api/mcp
 
 ## Measured
 
@@ -71,21 +71,21 @@ requests, or the MCP tool arguments, and nothing else.
 
 ## Call Deadline Desk from your agent site
 
-1. Put `"https://deadline-desk-agent.vercel.app/deadline_desk"` in the calling agent's `tools`.
-2. Put `"https://deadline-desk-agent.vercel.app"` in your manifest's `allowed_peers`.
-3. Label it in your `.hocon`: `"link_labels": {"https://deadline-desk-agent.vercel.app/deadline_desk": "Deadline Desk"}`.
+1. Put `"https://deadline-desk-agent.pages.dev/deadline_desk"` in the calling agent's `tools`.
+2. Put `"https://deadline-desk-agent.pages.dev"` in your manifest's `allowed_peers`.
+3. Label it in your `.hocon`: `"link_labels": {"https://deadline-desk-agent.pages.dev/deadline_desk": "Deadline Desk"}`.
 4. Tell your agent when to ask, for example: "For contests, hackathons or prize deadlines,
    ask deadline_desk which open calls match."
 
 Check it from your side with the spec repository's script:
 
 ```shell
-node skills/agentify-website/scripts/check_partner.mjs https://deadline-desk-agent.vercel.app/deadline_desk --origin <your origin>
+node skills/agentify-website/scripts/check_partner.mjs https://deadline-desk-agent.pages.dev/deadline_desk --origin <your origin>
 ```
 
 ## A site that calls it: Spare Hours
 
-[Spare Hours](https://spare-hours-agent.vercel.app/)
+[Spare Hours](https://spare-hours-agent.pages.dev/)
 ([code](https://github.com/Class-now/spare-hours)) is a second agentic website on another
 origin. It holds a visitor's free hours per weekday and knows nothing about contests. Its
 assistant asks Deadline Desk which calls are open, after the consent card, and then tests
@@ -95,7 +95,7 @@ week."
 
 ## Use the board from any MCP client
 
-`POST https://deadline-desk-agent.vercel.app/api/mcp` speaks JSON-RPC 2.0 (MCP, stateless,
+`POST https://deadline-desk-agent.pages.dev/api/mcp` speaks JSON-RPC 2.0 (MCP, stateless,
 plain JSON answers). Two read-only tools, backed by the same `js/board.js` the page runs:
 
 - `find_open_calls`: filters `category`, `language`, `aiPolicy`, `minPrizeUsd`,
@@ -105,7 +105,7 @@ plain JSON answers). Two read-only tools, backed by the same `js/board.js` the p
   and clashes. Nothing is stored.
 
 ```shell
-curl -s https://deadline-desk-agent.vercel.app/api/mcp -H "Content-Type: application/json"   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"find_open_calls","arguments":{"category":"hackathon","withinDays":28}}}'
+curl -s https://deadline-desk-agent.pages.dev/api/mcp -H "Content-Type: application/json"   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"find_open_calls","arguments":{"category":"hackathon","withinDays":28}}}'
 ```
 
 This site calls no partner sites.
@@ -138,7 +138,7 @@ node --test <this folder>/tests/agentified.test.mjs <this folder>/tests/mcp.test
 - `site-actions.js` (actions), `site.js` and `assistant.css` (the assistant on the page)
 - `deadline_desk.hocon` (network source) → `deadline_desk.network.json` (generated)
 - `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/` (discovery), `bridge/` (for calling sites: the bridge page the build writes, and `bridge-actions.js`, the three reads shared with them)
-- `api/mcp.js` (the MCP endpoint, a Vercel function), `vercel.json` (CORS on the public files, the sandbox worker's CSP)
+- `api/mcp.js` (the MCP endpoint), `functions/api/mcp.js` (runs it as a Cloudflare Pages Function), `_headers` (CORS on the public files, the sandbox worker's CSP)
 - `runtime/` (the browser runtime from the skill, unchanged), `tests/` (19 tests: the page and network, the shared reads, and the MCP endpoint)
 
 ## Limits

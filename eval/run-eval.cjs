@@ -15,7 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
 
-const SITE = process.env.SITE_URL || "https://deadline-desk-agent.vercel.app/";
+const SITE = process.env.SITE_URL || "https://deadline-desk-agent.pages.dev/";
 const ROUTER = process.env.ROUTER || "https://api.otari.ai/api/v1";
 const MODEL = process.env.MODEL || "";
 const KEY = process.env.LLM_KEY;

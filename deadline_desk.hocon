@@ -116,7 +116,7 @@ How to work:
 """,
             "tools": [
                 {
-                    "url": "https://deadline-desk-agent.vercel.app/api/mcp",
+                    "url": "https://deadline-desk-agent.pages.dev/api/mcp",
                     "tools": ["find_open_calls", "plan_deadlines"]
                 }
             ]
