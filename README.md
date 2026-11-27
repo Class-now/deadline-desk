@@ -6,13 +6,34 @@ desk works back from each deadline to start, draft and submit dates (with an `.i
 
 The page has an embedded assistant built with the
 [agentify-website skill](https://github.com/cognizant-ai-labs/agentic-web) of the
-Worldwide Agentic Web MVP spec. It runs in your browser on your own LLM key, answers only
+Worldwide Agentic Web MVP spec. It runs in your browser, with no key needed (the site pays for a
+small daily allowance; your own key works too), answers only
 from the board's data, and acts through the same functions as the page's buttons.
 
 - Live site: https://deadline-desk-agent.pages.dev/
 - Network URL (what another agent site puts in its `tools`): https://deadline-desk-agent.pages.dev/deadline_desk
   (manifest: `agent-manifest.json`, network: `deadline_desk.network.json`)
 - MCP endpoint (read-only, no key, CORS open): https://deadline-desk-agent.pages.dev/api/mcp
+
+## Try it without a key
+
+Open the site and ask. The default model route is the site's own, `/llm/v1`
+(`llm_router.publisher_funded` in `agent-manifest.json`, spec section 4, "Default
+inference"), so a visitor needs no account and no key. The route is a small server
+function ([js/funded-route.js](js/funded-route.js)) that:
+
+- adds the site's provider key from a server secret, and never forwards a key that comes
+  from the browser;
+- pays for one model only, `alibaba/qwen3.8-flash`, the model the network file names, and
+  sets the output limit itself;
+- serves this site's own pages only, and counts calls: 250 a day for everyone, 80 a day
+  for one visitor, 5,000 in total. One question takes about 2.5 calls. When an allowance
+  is used up, or the counter cannot be saved, the chat says so in plain words and asks for
+  the visitor's own key;
+- keeps no messages. The counter holds a number per day and a short hash per visitor.
+
+A visitor who adds their own key in **⚙ AI model settings** leaves this route: the browser
+then sends the key straight to the provider (`llm_router.byok_router`), never to this site.
 
 ## Measured
 
@@ -112,8 +133,10 @@ This site calls no partner sites.
 
 ## Privacy
 
-The assistant sends your messages, and the page data it reads, to the LLM provider you
-choose in **⚙ AI model settings**. Your key stays in this site's browser storage. To stop,
+Without a key, the assistant sends your messages, and the page data it reads, through
+this site's route `/llm/v1` to the model provider (Otari). The route stores no messages.
+With your own key, they go straight from your browser to the LLM provider you choose in
+**⚙ AI model settings**, and the key stays in this site's browser storage. To stop,
 select **Delete setup** under **Advanced settings (optional)** and close the tab. The
 shortlist is kept in your browser's local storage only.
 
@@ -139,11 +162,12 @@ node --test <this folder>/tests/agentified.test.mjs <this folder>/tests/mcp.test
 - `deadline_desk.hocon` (network source) → `deadline_desk.network.json` (generated)
 - `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/` (discovery), `bridge/` (for calling sites: the bridge page the build writes, and `bridge-actions.js`, the three reads shared with them)
 - `api/mcp.js` (the MCP endpoint), `functions/api/mcp.js` (runs it as a Cloudflare Pages Function), `_headers` (CORS on the public files, the sandbox worker's CSP)
-- `runtime/` (the browser runtime from the skill, unchanged), `tests/` (19 tests: the page and network, the shared reads, and the MCP endpoint)
+- `js/funded-route.js` (the default model route the site pays for), `functions/llm/v1/[[path]].js` (runs it as a Cloudflare Pages Function), `wrangler.toml` (the counter store's binding)
+- `runtime/` (the browser runtime from the skill, unchanged), `tests/` (26 tests: the page and network, the shared reads, the MCP endpoint, and the default model route)
 
 ## Limits
 
-Static files plus one stateless function, with the skill's patched copy of the nsdeploy
+Static files plus two small server functions (the MCP endpoint and the default model route), with the skill's patched copy of the nsdeploy
 runtime. Write actions run without a dialog. The board is a hand-checked snapshot; always
 confirm rules and deadlines on the organizer's page. The LLM provider must allow CORS. The
 network file, including instructions, is public. Opened from another origin, such as a
