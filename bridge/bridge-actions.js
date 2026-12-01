@@ -29,7 +29,7 @@ class BridgeActions {
   static registerActions(actions) {
     actions.register({
       name: "get_board_state",
-      description: "Read today's date (Japan time), the board's snapshot date, how many calls are open and the categories. Changes nothing. Call it first in a turn that needs today's date.",
+      description: "Read today's date (Japan time), the day the whole board was last checked, how many calls are open, how many of them are stale and the categories. Changes nothing. Call it first in a turn that needs today's date.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.CALLERS,

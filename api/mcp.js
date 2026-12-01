@@ -29,7 +29,7 @@ const TOOLS = [
   {
     name: "find_open_calls",
     title: "Find open calls",
-    description: "Search Deadline Desk's board of open prize contests and hackathons (writing, poetry, essay, film, design, business-idea, data-science). Returns today's date in Japan time and the matching open calls sorted by deadline, each with deadline, days left, prize, eligibility, language, AI policy and the organizer's official link. Read-only. Eligibility beyond openTo is not checked.",
+    description: "Search Deadline Desk's board of open prize contests and hackathons (writing, poetry, essay, film, design, business-idea, data-science). Returns today's date in Japan time and the matching open calls sorted by deadline, each with deadline, days left, prize, eligibility, language, AI policy, the organizer's official link and the day the listing was last checked there. Read-only. Eligibility beyond openTo is not checked.",
     inputSchema: { type: "object", additionalProperties: false, properties: FILTER_PROPERTIES },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -80,7 +80,8 @@ export class BoardTools {
       count: result.count,
       returned: Math.min(result.count, max),
       calls: result.calls.slice(0, max),
-      note: "A hand-checked snapshot. Confirm rules, eligibility and deadlines on each official link.",
+      staleAfterDays: state.staleAfterDays,
+      note: "Each call has checked, the day its listing was last checked on the organizer's page; stale true means more than staleAfterDays ago. Confirm rules, eligibility and deadlines on each official link.",
       site: SITE,
     };
   }

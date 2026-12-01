@@ -15,7 +15,7 @@ export const FILTER_PROPERTIES = {
 
 export const FIND_CALLS = {
   name: "find_calls",
-  description: "Search open calls (prize contests, hackathons, writing and film prizes) by filters. Returns matching calls sorted by deadline with prize, eligibility, language, AI policy, days left and the official link. Changes nothing. Eligibility details beyond openTo are not checked: say to confirm on the official page.",
+  description: "Search open calls (prize contests, hackathons, writing and film prizes) by filters. Returns matching calls sorted by deadline with prize, eligibility, language, AI policy, days left, the official link and checked (the day the listing was last read on the organizer's page; stale true = over 7 days ago). Changes nothing. Eligibility details beyond openTo are not checked: say to confirm on the official page.",
   inputSchema: { type: "object", additionalProperties: false, properties: FILTER_PROPERTIES },
 };
 

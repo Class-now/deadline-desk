@@ -84,7 +84,10 @@ class McpEndpointTest {
       assert.ok(call.open);
       assert.ok(call.url.startsWith("https://"));
       assert.ok(Date.parse(call.deadline) < NOW + 29 * 86400000);
+      // Where the facts come from travels with them: the day they were read at that link.
+      assert.equal(call.checked, CALLS.find(c => c.id === call.id).checked);
     }
+    assert.equal(data.staleAfterDays, 7);
     const capped = JSON.parse(McpEndpointTest.call("find_open_calls", { limit: 3 }).content[0].text);
     assert.equal(capped.calls.length, 3);
     assert.equal(capped.returned, 3);

@@ -5,6 +5,8 @@ import { CALLS, CATEGORIES, SNAPSHOT_DATE } from "./calls-data.js";
 const DAY = 86400000;
 const JST_OFFSET = 9 * 3600000;
 const STORE_KEY = "deadline-desk-shortlist";
+// A listing read on the organizer's page more than this many days ago is marked stale.
+const STALE_DAYS = 7;
 const LANGUAGES = ["any", "English", "Japanese"];
 const AI_POLICIES = ["any", "allowed", "not-forbidden"];
 // Working days a first-time entrant usually needs, by category. Used only for the plan.
@@ -75,10 +77,26 @@ export class Board {
     return CALLS.map(c => c.id);
   }
 
-  /** :return: A plain summary of one call, with days left from now. */
+  /** :return: The day the call's listing was last read on the organizer's page. */
+  static checkedDay(call) {
+    return call.checked || SNAPSHOT_DATE;
+  }
+
+  /** :return: true when that reading is more than STALE_DAYS old today (Japan time). */
+  static isStale(call) {
+    const today = JstDate.parseDay(JstDate.iso(Board.now()));
+    return today - JstDate.parseDay(Board.checkedDay(call)) > STALE_DAYS * DAY;
+  }
+
+  /**
+   * :return: A plain summary of one call, with days left from now and where its facts
+   *     come from: the official link, the day they were last checked there, and
+   *     stale: true when that was more than STALE_DAYS ago.
+   */
   static summary(call) {
     const ms = Date.parse(call.deadline);
     const left = ms - Board.now();
+    const stale = Board.isStale(call) ? { stale: true } : {};
     return {
       id: call.id,
       title: call.title,
@@ -95,6 +113,8 @@ export class Board {
       aiPolicy: call.aiPolicy,
       fee: call.fee,
       url: call.url,
+      checked: Board.checkedDay(call),
+      ...stale,
     };
   }
 
@@ -252,16 +272,23 @@ export class Board {
     return lines.join("\r\n");
   }
 
-  /** :return: what every visitor sees: today, the snapshot date and the categories. */
+  /**
+   * :return: what every visitor sees: today, the day of the last pass over the whole
+   *     board, how many open calls were checked longer ago than STALE_DAYS, and the
+   *     categories.
+   */
   static publicState() {
     const now = Board.now();
+    const open = CALLS.filter(c => Date.parse(c.deadline) > now);
     return {
       today: JstDate.iso(now),
       todayLabel: JstDate.label(now),
       timeZone: "Asia/Tokyo (JST, UTC+9)",
       snapshotDate: SNAPSHOT_DATE,
       totalCalls: CALLS.length,
-      openCalls: CALLS.filter(c => Date.parse(c.deadline) > now).length,
+      openCalls: open.length,
+      staleAfterDays: STALE_DAYS,
+      staleCalls: open.filter(Board.isStale).length,
       categories: CATEGORIES,
     };
   }
@@ -288,7 +315,7 @@ export class Board {
     if (!list || !short || !plan) return;
     this.writeForm(doc);
     const shown = this.shownIds.map(id => Board.summary(CALLS.find(c => c.id === id)));
-    if (count) count.textContent = `${shown.length} open call${shown.length === 1 ? "" : "s"} · snapshot ${SNAPSHOT_DATE} · today ${JstDate.label(Board.now())} (JST)`;
+    if (count) count.textContent = `${shown.length} open call${shown.length === 1 ? "" : "s"} · whole board last checked ${SNAPSHOT_DATE} · today ${JstDate.label(Board.now())} (JST)`;
     list.replaceChildren(...shown.map(c => this.card(doc, c)));
     const items = this.shortlist.map(id => Board.summary(CALLS.find(c => c.id === id)));
     short.replaceChildren(...items.map(c => {
@@ -343,13 +370,19 @@ export class Board {
     const due = doc.createElement("p");
     due.className = c.daysLeft <= 14 ? "due soon" : "due";
     due.textContent = `Deadline ${c.deadlineLabel} — ${c.daysLeft} days left`;
+    const checked = doc.createElement("p");
+    checked.className = c.stale ? "checked stale" : "checked";
+    const checkedLabel = JstDate.label(JstDate.parseDay(c.checked));
+    checked.textContent = c.stale
+      ? `Last checked on the organizer's page ${checkedLabel}, more than ${STALE_DAYS} days ago. Confirm there before you plan.`
+      : `Checked on the organizer's page ${checkedLabel}`;
     const btn = doc.createElement("button");
     btn.type = "button";
     btn.dataset.add = c.id;
     const listed = this.shortlist.includes(c.id);
     btn.textContent = listed ? "On shortlist" : "Add to shortlist";
     btn.disabled = listed;
-    li.append(h, p, d, due, btn);
+    li.append(h, p, d, due, checked, btn);
     return li;
   }
 

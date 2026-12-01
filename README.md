@@ -52,12 +52,34 @@ an essay prize, labelled as such. The pasted-page misses were date windows, priz
 thresholds and categories, which the assistant leaves to the page's code. Median answer
 time 19 seconds.
 
+## Where each fact comes from
+
+Every call on the board carries its organizer's page (`url`) and the day its listing was
+last checked there (`checked`). Both travel with every answer: the page's cards, the
+assistant's tools, the reads shared with other sites and the MCP endpoint all return the
+same summary from `Board.summary()`. A call checked more than 7 days ago comes back with
+`stale: true` and is marked on its card, and the board state counts them (`staleCalls`),
+so an agent on another site can tell a fresh listing from an old one and send its visitor
+to the organizer's page.
+
+The last pass was on 2026-12-01 (Japan time):
+
+- **56 of 56 open calls were read on the organizer's page that day.** Of the 36 already
+  listed, 34 were unchanged and 2 had changed: one organizer had extended its deadline by
+  a month and raised its top prize, and one closing time was 30 minutes earlier than
+  listed. 20 calls that close between mid-January and April 2027 were added.
+- **54 of 56 official links answered a script** (`node tools/check-links.mjs`, result in
+  [eval/links/2026-12-01.json](eval/links/2026-12-01.json)). The other two refuse scripts
+  with 403 and were opened in a browser.
+- Where an organizer gives a day and no time, the board lists the end of that day in the
+  organizer's zone. Where a wording can be read two ways, it lists the earlier reading.
+
 ## What the assistant can do
 
 | Action | Effect | Wraps |
 | --- | --- | --- |
-| `website_get_board_state` | read | `Board.getState()` — today (JST), snapshot date, filters, shortlist |
-| `website_find_calls` | read | `Board.findCalls()` — search by filters, sorted by deadline |
+| `website_get_board_state` | read | `Board.getState()` — today (JST), the day the whole board was last checked, how many open calls are stale, filters, shortlist |
+| `website_find_calls` | read | `Board.findCalls()` — search by filters, sorted by deadline; each call with its official link and `checked` day |
 | `website_show_calls` | write | `Board.showCalls()` — filter the list on the page |
 | `website_add_to_shortlist` | write | `Board.addToShortlist()` — refuses closed calls, duplicates, a full list |
 | `website_remove_from_shortlist` | write | `Board.removeFromShortlist()` |
@@ -129,7 +151,9 @@ plain JSON answers). Two read-only tools, backed by the same `js/board.js` the p
 curl -s https://deadline-desk-agent.pages.dev/api/mcp -H "Content-Type: application/json"   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"find_open_calls","arguments":{"category":"hackathon","withinDays":28}}}'
 ```
 
-This site calls no partner sites.
+This site calls no partner sites. Two sites call it: [Spare Hours](https://spare-hours-agent.pages.dev/)
+(my own reference caller, on its own origin) and [BacaJelas](https://bacajelas-agentic.web.app/)
+(another team's reading site, which lists Deadline Desk in its `links.json`).
 
 ## Privacy
 
@@ -157,19 +181,21 @@ node --test <this folder>/tests/agentified.test.mjs <this folder>/tests/mcp.test
 
 ## Files
 
-- `index.html`, `styles.css`, `js/board.js` (page logic), `js/calls-data.js` (the board snapshot)
+- `index.html`, `styles.css`, `js/board.js` (page logic), `js/calls-data.js` (the board: every call with its official link and the day it was checked there)
+- `tools/check-links.mjs` (asks every open call's official link whether it still answers) → `eval/links/<day>.json`
 - `site-actions.js` (actions), `site.js` and `assistant.css` (the assistant on the page)
 - `deadline_desk.hocon` (network source) → `deadline_desk.network.json` (generated)
 - `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/` (discovery), `bridge/` (for calling sites: the bridge page the build writes, and `bridge-actions.js`, the three reads shared with them)
 - `api/mcp.js` (the MCP endpoint), `functions/api/mcp.js` (runs it as a Cloudflare Pages Function), `_headers` (CORS on the public files, the sandbox worker's CSP)
 - `js/funded-route.js` (the default model route the site pays for), `functions/llm/v1/[[path]].js` (runs it as a Cloudflare Pages Function), `wrangler.toml` (the counter store's binding)
-- `runtime/` (the browser runtime from the skill, unchanged), `tests/` (26 tests: the page and network, the shared reads, the MCP endpoint, and the default model route)
+- `runtime/` (the browser runtime from the skill, unchanged), `tests/` (27 tests: the page and network, the shared reads, where each fact comes from, the MCP endpoint, and the default model route)
 
 ## Limits
 
 Static files plus two small server functions (the MCP endpoint and the default model route), with the skill's patched copy of the nsdeploy
-runtime. Write actions run without a dialog. The board is a hand-checked snapshot; always
-confirm rules and deadlines on the organizer's page. The LLM provider must allow CORS. The
+runtime. Write actions run without a dialog. The board is checked by hand, call by call;
+it says when, and marks a call after 7 days, but always confirm rules and deadlines on the
+organizer's page. The LLM provider must allow CORS. The
 network file, including instructions, is public. Opened from another origin, such as a
 local copy, the page's assistant still works, but `/api/mcp` is then a third-party
 service and the runtime asks before contacting it.

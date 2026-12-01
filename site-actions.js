@@ -10,7 +10,7 @@ class SiteActions {
   static registerActions(actions) {
     actions.register({
       name: "get_board_state",
-      description: "Read today's date (Japan time), the board's snapshot date, the categories, the filters on the page and the visitor's shortlist with days left. Changes nothing. Call it first in a turn that needs today's date or the shortlist.",
+      description: "Read today's date (Japan time), the day the whole board was last checked, how many open calls are stale, the categories, the filters on the page and the visitor's shortlist with days left. Changes nothing. Call it first in a turn that needs today's date or the shortlist.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getState(),
@@ -43,7 +43,8 @@ class SiteActions {
       effect: "write",
       inputSchema: {
         type: "object", additionalProperties: false, required: ["id"],
-        properties: { id: { type: "string", enum: Board.callIds(), description: "Call id on the shortlist, from website_get_board_state." } },
+        // No id list here: the page refuses an id that is not on the shortlist.
+        properties: { id: { type: "string", minLength: 2, maxLength: 40, description: "Call id on the shortlist, from website_get_board_state." } },
       },
       execute: args => App.page.removeFromShortlist(args.id),
     });

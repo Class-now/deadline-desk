@@ -40,6 +40,8 @@ button:disabled { opacity: .55; cursor: default; }
 .meta { font: 13px system-ui, sans-serif; color: var(--muted); }
 .due { font: 600 14px system-ui, sans-serif; }
 .due.soon { color: var(--soon); }
+.checked { font: 12px system-ui, sans-serif; color: var(--muted); margin-top: 2px; }
+.checked.stale { color: var(--soon); }
 .side section { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 14px 14px; margin-bottom: 20px; }
 .muted { color: var(--muted); font-size: 14px; }
 .plan li { margin: 4px 0; font-size: 14px; }

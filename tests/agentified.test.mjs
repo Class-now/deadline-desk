@@ -559,6 +559,11 @@ class AgentifiedSiteTest {
     assert.match(again.result.reason, /already/);
     await assert.rejects(dispatchToolCall(ctx, add, { id: "no-such-id" }, null, []), /Invalid arguments/);
     assert.deepEqual((await AgentifiedSiteTest.readState(registry)).shortlist, after.shortlist);
+    // Removing has no id list in its schema: the page itself refuses an id that is not listed.
+    const stranger = await dispatchToolCall(ctx, remove, { id: "no-such-id" }, null, []);
+    assert.equal(stranger.result.ok, false);
+    assert.match(stranger.result.reason, /not on the shortlist/);
+    assert.deepEqual((await AgentifiedSiteTest.readState(registry)).shortlist, after.shortlist);
     const undo = await dispatchToolCall(ctx, remove, { id: "agentic-web" }, null, []);
     assert.equal(undo.result.ok, true);
     assert.deepEqual((await AgentifiedSiteTest.readState(registry)).shortlist, before.shortlist);
@@ -606,6 +611,39 @@ class AgentifiedSiteTest {
       for (const id of ids) {
         await dispatchToolCall(ctx, remove, { id }, null, []);
       }
+    }
+  }
+
+  /**
+   * Every call names its official link and the day its listing was last read there. A
+   * summary carries that day, and stale: true once it is more than 7 days old, through
+   * the search and the board state alike.
+   */
+  static async testEveryCallSaysWhenItWasChecked() {
+    for (const call of CALLS) {
+      assert.match(call.checked || "", /^\d{4}-\d{2}-\d{2}$/, `${call.id} has no checked day`);
+      assert.match(call.url, /^https:\/\//, `${call.id} has no official link`);
+      assert.ok(Date.parse(`${call.checked}T00:00+09:00`) <= Date.parse(call.deadline), `${call.id} was checked after it closed`);
+    }
+    // The call that stays open longest, so it is still open 8 days after its check.
+    const call = [...CALLS].sort((a, b) => Date.parse(b.deadline) - Date.parse(a.deadline))[0];
+    const checkedNoon = Date.parse(`${call.checked}T12:00+09:00`);
+    const saved = Board.now;
+    try {
+      Board.now = () => checkedNoon + 7 * 86400000;
+      const fresh = Board.summary(call);
+      assert.equal(fresh.checked, call.checked);
+      assert.equal("stale" in fresh, false);
+      Board.now = () => checkedNoon + 8 * 86400000;
+      assert.equal(Board.summary(call).stale, true);
+      const state = Board.publicState();
+      assert.equal(state.staleAfterDays, 7);
+      assert.ok(state.staleCalls >= 1 && state.staleCalls <= state.openCalls);
+      const found = new Board().findCalls({}).calls.find(c => c.id === call.id);
+      assert.equal(found.stale, true);
+      assert.equal(found.checked, call.checked);
+    } finally {
+      Board.now = saved;
     }
   }
 
@@ -683,6 +721,7 @@ test("find_calls filters, sorts, drops closed calls and changes nothing", Agenti
 test("show_calls changes the list on the page", AgentifiedSiteTest.testShowCallsChangesThePage);
 test("the write tool changes the shortlist and refuses duplicates and unknown IDs", AgentifiedSiteTest.testWriteActionChangesState);
 test("plan_shortlist works back from deadlines and flags clashes", AgentifiedSiteTest.testPlanFlagsClashes);
+test("every call names its official link and when it was checked, and goes stale after 7 days", AgentifiedSiteTest.testEveryCallSaysWhenItWasChecked);
 test("the page's own filter form follows the same rules", AgentifiedSiteTest.testPageFormUsesTheSameRules);
 test("the page has no template text left", AgentifiedSiteTest.testAssistantSectionIsFilledIn);
 test("the consent card gets focus, and focus then returns to the chat", AgentifiedSiteTest.testConsentFocusesTheCardThenTheChat);
