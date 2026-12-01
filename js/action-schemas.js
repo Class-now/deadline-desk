@@ -1,7 +1,7 @@
 // Input schemas and descriptions of the reads that the page (site-actions.js) and the
 // action bridge (bridge/bridge-actions.js) both register, so an agent sees one tool with
 // one meaning wherever it runs.
-import { CALLS, CATEGORIES } from "./calls-data.js";
+import { CATEGORIES } from "./calls-data.js";
 
 export const FILTER_PROPERTIES = {
   category: { type: "string", enum: ["any", ...CATEGORIES], description: "Kind of call. Default any." },
@@ -25,7 +25,8 @@ export const PLAN_CALLS = {
   inputSchema: {
     type: "object", additionalProperties: false, required: ["ids"],
     properties: {
-      ids: { type: "array", minItems: 1, maxItems: 12, items: { type: "string", enum: CALLS.map(c => c.id) }, description: "Call ids from website_find_calls." },
+      // Ids are not listed: they come from a search, and the board refuses unknown ones.
+      ids: { type: "array", minItems: 1, maxItems: 12, items: { type: "string", minLength: 2, maxLength: 40 }, description: "Call ids from website_find_calls." },
       bufferDays: { type: "integer", minimum: 0, maximum: 7, description: "Days to submit before the real deadline. Default 2." },
     },
   },

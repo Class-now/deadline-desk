@@ -33,7 +33,10 @@ class SiteActions {
       effect: "write",
       inputSchema: {
         type: "object", additionalProperties: false, required: ["id"],
-        properties: { id: { type: "string", enum: Board.callIds(), description: "Call id from website_find_calls." } },
+        // No id list here either. An agent that can read every id in a schema starts
+        // describing calls it never looked up; ids come from a search, and the page
+        // refuses one it does not know.
+        properties: { id: { type: "string", minLength: 2, maxLength: 40, description: "Call id from website_find_calls." } },
       },
       execute: args => App.page.addToShortlist(args.id),
     });

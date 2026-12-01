@@ -177,7 +177,7 @@ export class Board {
   /** :return: updated state, or a refusal. */
   addToShortlist(id) {
     const call = CALLS.find(c => c.id === id);
-    if (!call) return { ok: false, reason: `No call with id "${id}".`, field: "id" };
+    if (!call) return { ok: false, reason: `No call with id "${String(id).slice(0, 40)}". Read ids with find_calls.`, field: "id" };
     if (!Board.summary(call).open) return { ok: false, reason: `${call.title} has already closed.`, field: "id" };
     if (this.shortlist.includes(id)) return { ok: false, reason: `${call.title} is already on the shortlist.`, field: "id" };
     if (this.shortlist.length >= 12) return { ok: false, reason: "The shortlist holds 12 calls. Remove one first.", field: "id" };
@@ -223,7 +223,7 @@ export class Board {
     if (!Array.isArray(ids)) return { ok: false, reason: "Give the call ids as a list.", field: "ids" };
     if (ids.length > 12) return { ok: false, reason: "Plan at most 12 calls at a time.", field: "ids" };
     const unknown = ids.find(id => !CALLS.some(c => c.id === id));
-    if (unknown !== undefined) return { ok: false, reason: `No call with id "${unknown}".`, field: "ids" };
+    if (unknown !== undefined) return { ok: false, reason: `No call with id "${String(unknown).slice(0, 40)}". Read ids with find_calls.`, field: "ids" };
     const now = Board.now();
     const today = JstDate.parseDay(JstDate.iso(now));
     const steps = [];

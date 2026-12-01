@@ -437,7 +437,12 @@ class AgentifiedSiteTest {
     assert.deepEqual(await AgentifiedSiteTest.readState(registry), before);
     const shared = await AgentifiedSiteTest.bridgeActions();
     assert.deepEqual(await shared.get("plan_calls").execute({ ids: ["agentic-web", "build-hybrid-ai"], bufferDays: 1 }), receipt.result);
-    await assert.rejects(dispatchToolCall(ctx, plan, { ids: ["no-such-id"] }, null, []), /Invalid arguments/);
+    // The schema lists no ids, so an agent cannot read calls out of it; the board refuses
+    // an id it does not know, with a reason, and too long an id never reaches the board.
+    const stranger = await dispatchToolCall(ctx, plan, { ids: ["no-such-id"] }, null, []);
+    assert.equal(stranger.result.ok, false);
+    assert.match(stranger.result.reason, /No call with id "no-such-id"/);
+    await assert.rejects(dispatchToolCall(ctx, plan, { ids: ["x".repeat(41)] }, null, []), /Invalid arguments/);
     assert.equal(Board.planCalls(["no-such-id"]).ok, false);
     assert.equal(Board.planCalls(Board.callIds().slice(0, 13)).ok, false);
     assert.equal(Board.planCalls("agentic-web").ok, false);
@@ -469,6 +474,12 @@ class AgentifiedSiteTest {
     const tools = JSON.stringify(sent.tools).length;
     t.diagnostic(`Each model call sends ${prompt} characters of system prompt and ${tools} of tool definitions.`);
     assert.ok(prompt + tools <= CALL_BUDGET, `Each model call sends ${prompt + tools} characters, more than ${CALL_BUDGET}. Shorten the instructions or the tool descriptions.`);
+    // What the model is sent before it searches names no call: every fact about a call,
+    // its id included, has to come from a tool result.
+    const before = `${sent.messages[0].content}\n${JSON.stringify(sent.tools)}`;
+    for (const call of CALLS) {
+      assert.equal(before.includes(`"${call.id}"`), false, `The prompt or a tool definition names the call ${call.id}.`);
+    }
   }
 
   /**
@@ -535,7 +546,7 @@ class AgentifiedSiteTest {
 
   /**
    * The write tool changes the shortlist at once, refuses a duplicate with a reason, and
-   * the schema refuses an unknown ID without changing anything. Removing undoes it.
+   * the page refuses an unknown ID without changing anything. Removing undoes it.
    */
   static async testWriteActionChangesState() {
     const loaded = await AgentifiedSiteTest.load();
@@ -557,7 +568,9 @@ class AgentifiedSiteTest {
     const again = await dispatchToolCall(ctx, add, { id: "agentic-web" }, null, []);
     assert.equal(again.result.ok, false);
     assert.match(again.result.reason, /already/);
-    await assert.rejects(dispatchToolCall(ctx, add, { id: "no-such-id" }, null, []), /Invalid arguments/);
+    const unknown = await dispatchToolCall(ctx, add, { id: "no-such-id" }, null, []);
+    assert.equal(unknown.result.ok, false);
+    assert.match(unknown.result.reason, /No call with id "no-such-id"/);
     assert.deepEqual((await AgentifiedSiteTest.readState(registry)).shortlist, after.shortlist);
     // Removing has no id list in its schema: the page itself refuses an id that is not listed.
     const stranger = await dispatchToolCall(ctx, remove, { id: "no-such-id" }, null, []);

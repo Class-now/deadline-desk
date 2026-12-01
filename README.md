@@ -62,6 +62,10 @@ same summary from `Board.summary()`. A call checked more than 7 days ago comes b
 so an agent on another site can tell a fresh listing from an old one and send its visitor
 to the organizer's page.
 
+The assistant is told nothing about the calls in advance. Its prompt and its tool
+definitions name no call, not even an id, so every fact has to come from a search in the
+same turn, and the page refuses an id it does not know (a test checks both).
+
 The last pass was on 2026-12-01 (Japan time):
 
 - **56 of 56 open calls were read on the organizer's page that day.** Of the 36 already
@@ -81,7 +85,7 @@ The last pass was on 2026-12-01 (Japan time):
 | `website_get_board_state` | read | `Board.getState()` — today (JST), the day the whole board was last checked, how many open calls are stale, filters, shortlist |
 | `website_find_calls` | read | `Board.findCalls()` — search by filters, sorted by deadline; each call with its official link and `checked` day |
 | `website_show_calls` | write | `Board.showCalls()` — filter the list on the page |
-| `website_add_to_shortlist` | write | `Board.addToShortlist()` — refuses closed calls, duplicates, a full list |
+| `website_add_to_shortlist` | write | `Board.addToShortlist()` — refuses unknown ids, closed calls, duplicates, a full list |
 | `website_remove_from_shortlist` | write | `Board.removeFromShortlist()` |
 | `website_plan_shortlist` | read | `Board.planShortlist()` — start/draft/submit dates and clashes |
 | `website_plan_calls` | read | `Board.planCalls()` — the same plan for calls named by id, no shortlist needed |
