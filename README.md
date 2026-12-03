@@ -197,7 +197,7 @@ node --test <this folder>/tests/agentified.test.mjs <this folder>/tests/mcp.test
 - `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/` (discovery), `bridge/` (for calling sites: the bridge page the build writes, and `bridge-actions.js`, the three reads shared with them)
 - `api/mcp.js` (the MCP endpoint), `functions/api/mcp.js` (runs it as a Cloudflare Pages Function), `_headers` (CORS on the public files, the sandbox worker's CSP)
 - `js/funded-route.js` (the default model route the site pays for), `functions/llm/v1/[[path]].js` (runs it as a Cloudflare Pages Function), `wrangler.toml` (the counter store's binding)
-- `runtime/` (the browser runtime from the skill, unchanged), `tests/` (27 tests: the page and network, the shared reads, where each fact comes from, the MCP endpoint, and the default model route)
+- `runtime/` (the browser runtime from the skill, unchanged), `tests/` (28 tests: the page and network, the shared reads, where each fact comes from, the MCP endpoint, and the default model route)
 
 ## Limits
 
