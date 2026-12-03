@@ -25,20 +25,24 @@ class MemoryStore {
 
 /** Records what the route sends to the provider and answers with one stream line. */
 class StubProvider {
+  /** @param {number|Array<number|string>} status One status for every call, or one per call in order ("throw" fails the call; the last repeats). */
   constructor(status = 200) {
-    this.status = status;
+    this.statuses = Array.isArray(status) ? status : [status];
     this.calls = [];
   }
+  get status() { return this.statuses[Math.min(this.calls.length, this.statuses.length) - 1]; }
   fetch = async (url, init) => {
     this.calls.push({ url, init, body: JSON.parse(init.body) });
+    if (this.status === "throw") throw new Error("connection reset");
     return new Response("data: [DONE]\n\n", { status: this.status, headers: { "Content-Type": "text/event-stream" } });
   };
 }
 
 class FundedRouteTest {
   static route({ store = new MemoryStore(), provider = new StubProvider(), key = "site-key", day = "2026-12-01" } = {}) {
-    const route = new FundedRoute({ store, providerKey: key, fetchProvider: provider.fetch, now: () => new Date(`${day}T12:00:00Z`) });
-    return { route, store, provider };
+    const waits = [];
+    const route = new FundedRoute({ store, providerKey: key, fetchProvider: provider.fetch, now: () => new Date(`${day}T12:00:00Z`), wait: async (ms) => { waits.push(ms); } });
+    return { route, store, provider, waits };
   }
 
   static post(body, { origin = SITE, ip = "203.0.113.5", headers = {} } = {}) {
@@ -153,6 +157,49 @@ test("turns a provider failure into a plain message and answers the preflight an
   assert.match(reply.headers.get("Access-Control-Allow-Headers"), /Content-Type/);
   reply = await route.handle(new Request(`${SITE}/llm/v1/models`));
   assert.deepEqual((await reply.json()).data.map((m) => m.id), [...ALLOWANCE.models]);
+});
+
+test("asks the provider again when its upstream is down, then the backup model, and counts the visitor's call once", async () => {
+  // Second try answers: same model, one wait, one counted call.
+  let run = FundedRouteTest.route({ provider: new StubProvider([502, 200]) });
+  let reply = await run.route.handle(FundedRouteTest.post(FundedRouteTest.chat()));
+  assert.equal(reply.status, 200);
+  assert.deepEqual(run.provider.calls.map((c) => c.body.model), [MODEL, MODEL]);
+  assert.deepEqual(run.waits, [ALLOWANCE.retryWaitsMs[0]]);
+  assert.equal(reply.headers.get("X-Funded-Model"), MODEL);
+  assert.equal(reply.headers.get("X-Funded-Tries"), "2");
+  assert.equal(run.store.budget().total, 1);
+
+  // The paid model stays down (a 503 and a dropped connection count too): the backup model answers.
+  run = FundedRouteTest.route({ provider: new StubProvider([502, "throw", 503, 200]) });
+  reply = await run.route.handle(FundedRouteTest.post(FundedRouteTest.chat({ tools: [{ type: "function", function: { name: "website_find_calls" } }] })));
+  assert.equal(reply.status, 200);
+  assert.deepEqual(run.provider.calls.map((c) => c.body.model), [MODEL, MODEL, MODEL, ALLOWANCE.backupModel]);
+  assert.deepEqual(run.waits, [...ALLOWANCE.retryWaitsMs]);
+  assert.equal(reply.headers.get("X-Funded-Model"), ALLOWANCE.backupModel);
+  const last = run.provider.calls.at(-1);
+  assert.equal(last.body.max_tokens, ALLOWANCE.maxOutputTokens);
+  assert.equal(last.body.tools.length, 1);
+  assert.equal(last.init.headers.Authorization, "Bearer site-key");
+  assert.equal(run.store.budget().total, 1);
+
+  // Everything is down: a plain message after a bounded number of tries, never a loop.
+  run = FundedRouteTest.route({ provider: new StubProvider(502) });
+  reply = await run.route.handle(FundedRouteTest.post(FundedRouteTest.chat()));
+  assert.equal(reply.status, 502);
+  assert.match(await reply.text(), /HTTP 502/);
+  assert.equal(run.provider.calls.length, ALLOWANCE.retryWaitsMs.length + 2);
+  run = FundedRouteTest.route({ provider: new StubProvider("throw") });
+  reply = await run.route.handle(FundedRouteTest.post(FundedRouteTest.chat()));
+  assert.equal(reply.status, 502);
+  assert.match(await reply.text(), /could not be reached/);
+
+  // A refusal that is about the site's account (402, 401, 429) is not asked again.
+  run = FundedRouteTest.route({ provider: new StubProvider(402) });
+  reply = await run.route.handle(FundedRouteTest.post(FundedRouteTest.chat()));
+  assert.equal(reply.status, 502);
+  assert.equal(run.provider.calls.length, 1);
+  assert.deepEqual(run.waits, []);
 });
 
 test("the manifest's default route is this function and the paid model is the network's model", async () => {

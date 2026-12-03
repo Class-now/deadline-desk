@@ -26,6 +26,11 @@ function ([js/funded-route.js](js/funded-route.js)) that:
   from the browser;
 - pays for one model only, `alibaba/qwen3.8-flash`, the model the network file names, and
   sets the output limit itself;
+- asks the provider again when the provider's own upstream is down (HTTP 502, 503, 504 or
+  a dropped connection): twice more for the same model, then once for a backup model,
+  `google/gemini-3.5-flash`. On 2026-12-03 the provider answered 502 for about half of the
+  calls to the paid model for over an hour; with this in place the chat kept answering.
+  A visitor's call is counted once however many tries it takes;
 - serves this site's own pages only, and counts calls: 250 a day for everyone, 80 a day
   for one visitor, 5,000 in total. One question takes about 2.5 calls. When an allowance
   is used up, or the counter cannot be saved, the chat says so in plain words and asks for

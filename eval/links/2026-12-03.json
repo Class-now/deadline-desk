@@ -1,0 +1,369 @@
+{
+  "day": "2026-12-03",
+  "checkedAt": "2026-12-03T04:41:29.768Z",
+  "openCalls": 56,
+  "answered": 55,
+  "refusedScripts": 1,
+  "failed": 0,
+  "results": [
+    {
+      "id": "agentic-web",
+      "url": "https://cognizant-agenticweb.devpost.com/",
+      "status": 200,
+      "via": "curl",
+      "first": 403,
+      "ms": 888
+    },
+    {
+      "id": "deck-the-pixels",
+      "url": "https://deckthepixels.devpost.com/",
+      "status": 200,
+      "via": "curl",
+      "first": 403,
+      "ms": 863
+    },
+    {
+      "id": "reddit-game-of-the-day",
+      "url": "https://redditgameofday2026.devpost.com/",
+      "status": 200,
+      "via": "curl",
+      "first": 403,
+      "ms": 891
+    },
+    {
+      "id": "codegeist-2026",
+      "url": "https://codegeist2026.devpost.com/",
+      "status": 200,
+      "via": "curl",
+      "first": 403,
+      "ms": 895
+    },
+    {
+      "id": "qnx-global",
+      "url": "https://qnx.devpost.com/",
+      "status": 200,
+      "via": "curl",
+      "first": 403,
+      "ms": 888
+    },
+    {
+      "id": "united-hacks-v8",
+      "url": "https://unitedhacksv8.devpost.com/",
+      "status": 200,
+      "via": "curl",
+      "first": 403,
+      "ms": 1030
+    },
+    {
+      "id": "odpt-2026",
+      "url": "https://challenge2026.odpt.org/ja/entry.html",
+      "status": 200,
+      "ms": 91
+    },
+    {
+      "id": "urban-data-2026",
+      "url": "https://urbandata-challenge.jp/udc2026_entry",
+      "status": 200,
+      "ms": 1508
+    },
+    {
+      "id": "underwater-noise",
+      "url": "https://zindi.world/competitions/french-embassy-underwater-vessel-noise-challenge",
+      "status": 200,
+      "ms": 917
+    },
+    {
+      "id": "dischem-enrichment",
+      "url": "https://zindi.africa/competitions/dischem-product-data-entichment-challenge",
+      "status": 200,
+      "finalUrl": "https://zindi.world/competitions/dischem-product-data-entichment-challenge",
+      "ms": 1014
+    },
+    {
+      "id": "imlco-2026",
+      "url": "https://imlco.org/en/",
+      "status": 200,
+      "ms": 1098
+    },
+    {
+      "id": "metaculus-market-pulse",
+      "url": "https://www.metaculus.com/tournament/market-pulse-26q4/",
+      "status": 403,
+      "ms": 79
+    },
+    {
+      "id": "flick-film",
+      "url": "https://flick.art/festival",
+      "status": 200,
+      "ms": 84
+    },
+    {
+      "id": "showrunner-gossip-goblin",
+      "url": "https://www.showrunnerstudio.com/gossip-goblin",
+      "status": 200,
+      "ms": 247
+    },
+    {
+      "id": "akool-film",
+      "url": "https://akool.com/aifilmchallenge",
+      "status": 200,
+      "ms": 494
+    },
+    {
+      "id": "tyo-student-movie",
+      "url": "https://tyo-gama.jp/",
+      "status": 200,
+      "ms": 116
+    },
+    {
+      "id": "sakaide-manhole",
+      "url": "https://www.city.sakaide.lg.jp/soshiki/tosiseibi/designmanhole3.html",
+      "status": 200,
+      "ms": 81
+    },
+    {
+      "id": "kiso-forest-logo",
+      "url": "https://www.kisonomori.com/",
+      "status": 200,
+      "ms": 67
+    },
+    {
+      "id": "dazai-prize",
+      "url": "https://www.chikumashobo.co.jp/dazai/article/111350/",
+      "status": 200,
+      "ms": 66
+    },
+    {
+      "id": "go-mono",
+      "url": "https://monogatary.com/notification/notice/397728",
+      "status": 200,
+      "finalUrl": "https://www.monogatary.com/notification/notice/397728",
+      "ms": 84
+    },
+    {
+      "id": "isekai-zero",
+      "url": "https://contest.isekaizero.ai/",
+      "status": 200,
+      "ms": 50
+    },
+    {
+      "id": "akutagawa-love-letter",
+      "url": "https://www.ainotomo.or.jp/koibumi/",
+      "status": 200,
+      "ms": 1172
+    },
+    {
+      "id": "ruikotsu-prize",
+      "url": "https://www.chugainippoh.co.jp/info/jigyou/ruikotushou23.html",
+      "status": 200,
+      "ms": 51
+    },
+    {
+      "id": "philosophy-essay",
+      "url": "https://royalinstitutephilosophy.org/news/humans-and-ai-our-2026-philosophy-essay-prize-topic/",
+      "status": 200,
+      "ms": 975
+    },
+    {
+      "id": "advice-wanted",
+      "url": "https://advicewanted.dev",
+      "status": 200,
+      "finalUrl": "https://www.advicewanted.dev/",
+      "ms": 585
+    },
+    {
+      "id": "in-development-essay",
+      "url": "https://indevelopmentmag.substack.com/p/how-will-ai-affect-developing-countries",
+      "status": 200,
+      "ms": 356
+    },
+    {
+      "id": "moth-poetry",
+      "url": "https://www.themothmagazine.com/directory/moth-poetry-prize-terms-and-conditions",
+      "status": 200,
+      "ms": 568
+    },
+    {
+      "id": "welkin-prize",
+      "url": "https://www.mattkendrick.co.uk/welkin-press/welkin-writing-prize",
+      "status": 200,
+      "ms": 65
+    },
+    {
+      "id": "writers-of-the-future",
+      "url": "https://www.writersofthefuture.com/enter-writer-contest/",
+      "status": 200,
+      "finalUrl": "https://writersofthefuture.com/enter-writer-contest/",
+      "ms": 437
+    },
+    {
+      "id": "bristol-short-story",
+      "url": "https://bssp.blogs.bristol.ac.uk/rules/",
+      "status": 200,
+      "ms": 1557
+    },
+    {
+      "id": "chain-store-senryu",
+      "url": "https://senryu.jcsa.gr.jp/",
+      "status": 200,
+      "ms": 41
+    },
+    {
+      "id": "pillow-senryu",
+      "url": "https://www.pillow.co.jp/news/detail20261020/",
+      "status": 200,
+      "ms": 2341
+    },
+    {
+      "id": "kobunsha-planning",
+      "url": "https://www.kobunsha.com/news/0000000305/",
+      "status": 200,
+      "ms": 102
+    },
+    {
+      "id": "marui-suki",
+      "url": "https://suki-concours.0101maruigroup.co.jp/",
+      "status": 200,
+      "ms": 174
+    },
+    {
+      "id": "world-series-innovation",
+      "url": "https://innovation.nfte.com/",
+      "status": 200,
+      "ms": 55
+    },
+    {
+      "id": "blaise-xtech",
+      "url": "https://support.forwardedge.ai/en/articles/10622895-blaise-xtech-competition-pitch-template",
+      "status": 200,
+      "via": "curl",
+      "first": 403,
+      "ms": 1160
+    },
+    {
+      "id": "aurelia-space-urbanism",
+      "url": "https://www.aureliainstitute.org/prize",
+      "status": 200,
+      "ms": 330
+    },
+    {
+      "id": "contextcon-meko",
+      "url": "https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/",
+      "status": 200,
+      "finalUrl": "https://www.hackerearth.com/lp/challenges/contextcon",
+      "ms": 828
+    },
+    {
+      "id": "nine-dots-prize",
+      "url": "https://ninedotsprize.org/",
+      "status": 200,
+      "ms": 1591
+    },
+    {
+      "id": "kaggle-santa-2026",
+      "url": "https://www.kaggle.com/competitions/santa-2026",
+      "status": 200,
+      "ms": 202
+    },
+    {
+      "id": "bousai-senryu-2026",
+      "url": "https://koubo.jp/official/bousaiyouhinkenkyuusyo",
+      "status": 200,
+      "ms": 48
+    },
+    {
+      "id": "abs-business-open",
+      "url": "https://anniversary-aoba-bbt.com/abs-open/ja/index.html",
+      "status": 200,
+      "ms": 60
+    },
+    {
+      "id": "classics-handkerchief",
+      "url": "https://classics-the-small-luxury.com/blogs/news/20260904classics-the-small-luxury-design-award-2027",
+      "status": 200,
+      "ms": 290
+    },
+    {
+      "id": "keats-shelley-essay",
+      "url": "https://keats-shelley.org/prize/keats-shelley-essay-prize/",
+      "status": 200,
+      "ms": 303
+    },
+    {
+      "id": "inkitt-behind-mask",
+      "url": "https://www.inkitt.com/contests/behind-the-mask-2026",
+      "status": 200,
+      "via": "curl",
+      "first": 403,
+      "ms": 587
+    },
+    {
+      "id": "zindi-amd-safety",
+      "url": "https://zindi.africa/competitions/amd-global-physical-ai-safety-challenge",
+      "status": 200,
+      "finalUrl": "https://zindi.world/competitions/amd-global-physical-ai-safety-challenge",
+      "ms": 933
+    },
+    {
+      "id": "jciaff-2027",
+      "url": "https://www.jciaff.net/",
+      "status": 200,
+      "ms": 89
+    },
+    {
+      "id": "zeishu-elasticity",
+      "url": "https://hpe-rg.jp/contest/2026/index.html",
+      "status": 200,
+      "ms": 50
+    },
+    {
+      "id": "btob-ad-award",
+      "url": "https://bbaa.or.jp/jigyo/student",
+      "status": 200,
+      "finalUrl": "https://www.bbaa.or.jp/jigyo/student",
+      "ms": 243
+    },
+    {
+      "id": "agatha-christie-17",
+      "url": "https://www.hayakawa-online.co.jp/literary_prize/christie",
+      "status": 200,
+      "ms": 69
+    },
+    {
+      "id": "holdstock-essay",
+      "url": "https://think.taylorandfrancis.com/holdstock-piachaud-essay-prize/",
+      "status": 200,
+      "ms": 4663
+    },
+    {
+      "id": "kaggle-gaming-agent",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent",
+      "status": 200,
+      "ms": 193
+    },
+    {
+      "id": "create-digital-bunko",
+      "url": "https://www.create-group.co.jp/news/25098/",
+      "status": 200,
+      "ms": 221
+    },
+    {
+      "id": "tabi-heiwa-essay",
+      "url": "https://peaceboat.org/55426.html",
+      "status": 200,
+      "ms": 518
+    },
+    {
+      "id": "sophie-coe-prize",
+      "url": "https://sophiecoeprize.wordpress.com/how-to-enter/",
+      "status": 200,
+      "ms": 47
+    },
+    {
+      "id": "gamedevjs-2027",
+      "url": "https://itch.io/jam/gamedevjs-2027",
+      "status": 200,
+      "ms": 183
+    }
+  ]
+}

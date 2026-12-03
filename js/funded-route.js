@@ -6,6 +6,12 @@
 export const ALLOWANCE = Object.freeze({
   provider: "https://api.otari.ai/api/v1",
   models: Object.freeze(["alibaba/qwen3.8-flash"]),
+  // The provider sometimes answers 502 for a model while its upstream is down (measured
+  // 2026-12-03: about half of the calls for an hour). The route asks again, then asks the
+  // backup model once, before it gives up. One visitor call is counted once either way.
+  retryStatuses: Object.freeze([502, 503, 504]),
+  retryWaitsMs: Object.freeze([250, 750]),
+  backupModel: "google/gemini-3.5-flash",
   maxOutputTokens: 1200,
   maxBodyBytes: 120000,
   callsPerDay: 250,
@@ -22,8 +28,10 @@ export class FundedRoute {
    * @param {string} options.providerKey The site's provider key, from a server secret.
    * @param {Function} options.fetchProvider fetch, or a stand-in for tests.
    * @param {Function} [options.now] Returns the current Date.
+   * @param {Function} [options.wait] Waits the given milliseconds; tests pass a stand-in.
    */
-  constructor({ store, providerKey, fetchProvider, now }) {
+  constructor({ store, providerKey, fetchProvider, now, wait }) {
+    this.wait = wait || ((ms) => new Promise((done) => setTimeout(done, ms)));
     this.store = store;
     this.providerKey = providerKey;
     this.fetchProvider = fetchProvider;
@@ -68,14 +76,8 @@ export class FundedRoute {
       return FundedRoute.refuse(429, refusal, cors);
     }
 
-    let reply;
-    try {
-      reply = await this.fetchProvider(`${ALLOWANCE.provider}/chat/completions`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${this.providerKey}` },
-        body: JSON.stringify(forward.body),
-      });
-    } catch {
+    const { reply, model, tries } = await this.askProvider(forward.body);
+    if (!reply) {
       return FundedRoute.refuse(502, `The model provider could not be reached. Try again, or ${OWN_KEY_HINT.toLowerCase()}`, cors);
     }
     if (!reply.ok) {
@@ -84,7 +86,48 @@ export class FundedRoute {
     const headers = new Headers(cors);
     headers.set("Content-Type", reply.headers.get("Content-Type") || "text/event-stream");
     headers.set("Cache-Control", "no-store");
+    headers.set("X-Funded-Model", model);
+    headers.set("X-Funded-Tries", String(tries));
     return new Response(reply.body, { status: 200, headers });
+  }
+
+  /**
+   * Sends one body to the provider. A failure that is the provider's own (cannot be
+   * reached, or one of ALLOWANCE.retryStatuses) is asked again after each wait in
+   * ALLOWANCE.retryWaitsMs, and then once with the backup model. Any other answer,
+   * good or bad, is returned as it is.
+   * @returns {{reply: Response|null, model: string, tries: number}} reply is null when
+   *   the provider was never reached.
+   */
+  async askProvider(body) {
+    const plan = [body.model, ...ALLOWANCE.retryWaitsMs.map(() => body.model)];
+    if (ALLOWANCE.backupModel && ALLOWANCE.backupModel !== body.model) {
+      plan.push(ALLOWANCE.backupModel);
+    }
+    let reply = null;
+    let model = body.model;
+    let tries = 0;
+    for (const next of plan) {
+      if (tries > 0 && tries <= ALLOWANCE.retryWaitsMs.length) {
+        await this.wait(ALLOWANCE.retryWaitsMs[tries - 1]);
+      }
+      model = next;
+      tries += 1;
+      try {
+        reply = await this.fetchProvider(`${ALLOWANCE.provider}/chat/completions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${this.providerKey}` },
+          body: JSON.stringify({ ...body, model }),
+        });
+      } catch {
+        reply = null;
+        continue;
+      }
+      if (!ALLOWANCE.retryStatuses.includes(reply.status)) {
+        break;
+      }
+    }
+    return { reply, model, tries };
   }
 
   /**
@@ -168,6 +211,7 @@ export class FundedRoute {
       "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Max-Age": "86400",
+      "Access-Control-Expose-Headers": "X-Funded-Model, X-Funded-Tries",
       Vary: "Origin",
     };
   }
