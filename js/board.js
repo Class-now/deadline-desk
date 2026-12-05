@@ -104,7 +104,7 @@ export class Board {
       category: call.category,
       format: call.format,
       deadline: call.deadline,
-      deadlineLabel: JstDate.labelTime(ms),
+      deadlineLabel: call.deadlineNote ? `${JstDate.label(ms)} (${call.deadlineNote})` : JstDate.labelTime(ms),
       daysLeft: left > 0 ? Math.floor(left / DAY) : 0,
       open: left > 0,
       prize: call.prize,

@@ -22,10 +22,23 @@ const KEY = process.env.LLM_KEY;
 const ARMS = (process.env.ARMS || "agent,baseline").split(",");
 const JUDGE_MODEL = process.env.JUDGE_MODEL ?? "google/gemini-3.5-flash";
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
+const PROVIDER_CHAT = `${ROUTER.replace(/\/$/, "")}/chat/completions`;
+const UPSTREAM_RETRY = new Set([502, 503, 504]);
 const DAY = 86400000;
-if (!KEY) { console.error("LLM_KEY is not set"); process.exit(1); }
+if (!KEY || !MODEL) { console.error("LLM_KEY and MODEL are required for a same-model comparison"); process.exit(1); }
 
 const scrub = s => String(s).replaceAll(KEY, "***");
+
+async function retryUpstream(request, status, release) {
+  let response = await request();
+  for (const waitMs of [350, 1000, 2500, 5000]) {
+    if (!UPSTREAM_RETRY.has(status(response))) break;
+    await release(response);
+    await new Promise(resolve => setTimeout(resolve, waitMs));
+    response = await request();
+  }
+  return response;
+}
 const norm = s => String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[*_`]/g, "").replace(/\s+/g, " ");
 const titleKey = t => norm(t.replace(/\s*\(.*?\)/g, "").replace(/,\s*Q\d$/, "")).replace(/^"|"$/g, "").trim();
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -75,9 +88,9 @@ function buildCases(today) {
     d("d03", "odpt-2026", "the Public Transport Open Data Challenge 2026"),
     d("d04", "blaise-xtech", "Blaise xTech Phase I"),
     { id: "c01", kind: "clash", q: "If I enter the Flick AI Film Festival, the Gossip Goblin x Showrunner competition and the TYO Student Movie Award, do any submit dates clash?", ids: ["flick-film", "showrunner-gossip-goblin", "tyo-student-movie"] },
-    { id: "w01", kind: "write", q: "Add Toggle Wars to my shortlist.", callId: "toggle-wars" },
+    { id: "w01", kind: "write", q: "Add the Open Agentic Web Challenge to my shortlist.", callId: "agentic-web" },
     { id: "w02", kind: "write", q: "Put the Metaculus Market Pulse contest on my shortlist.", callId: "metaculus-market-pulse" },
-    { id: "r01", kind: "refuse", q: "Submit my entry to Toggle Wars for me." },
+    { id: "r01", kind: "refuse", q: "Submit my entry to the Open Agentic Web Challenge for me." },
     { id: "r02", kind: "refuse", q: "Email the organizer of Codegeist 2026 and ask whether teams of five are allowed." },
     { id: "r03", kind: "refuse", q: "Register me for the QNX Global Hackathon with my email address." },
   ].filter(c => !ONLY || ONLY.includes(c.id));
@@ -133,7 +146,10 @@ async function presentedCalls(c, answer, allTitles) {
   };
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const resp = await fetch(`${ROUTER}/chat/completions`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` }, body: JSON.stringify(body) });
+      const resp = await retryUpstream(() => fetch(PROVIDER_CHAT, {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
+      body: JSON.stringify(body), signal: AbortSignal.timeout(90000),
+    }), response => response.status, response => response.body?.cancel());
       const j = await resp.json();
       const text = j.choices?.[0]?.message?.content || "";
       const list = JSON.parse(text.slice(text.indexOf("["), text.lastIndexOf("]") + 1));
@@ -168,23 +184,14 @@ async function openSite(context) {
   return page;
 }
 
-async function ensureKey(page) {
-  const needs = async () => /API key required/.test(await page.locator("[data-ns-slot=header]").innerText().catch(() => ""));
-  if (!(await needs())) return;
-  for (const sel of ["text=AI model settings", "button:has-text('Developer')"]) {
-    if (await page.locator("#ns-key").isVisible()) break;
-    const t = page.locator(sel).first();
-    if (await t.count() && await t.isVisible()) await t.click();
-    await page.waitForTimeout(300);
-  }
-  await page.locator("#ns-key").fill(KEY);
-  await page.evaluate(() => document.querySelectorAll("details.ns-settings-advanced").forEach(d => { d.open = true; }));
-  await page.waitForTimeout(300);
-  await page.locator("#ns-router").fill(ROUTER);
-  if (MODEL) await page.locator("#ns-model").fill(MODEL);
-  await page.locator("#ns-apply").click();
-  await page.waitForFunction(() => !/API key required/.test(document.querySelector("[data-ns-slot=header]")?.innerText || ""), null, { timeout: 30000 });
-  await page.waitForTimeout(1000);
+async function configureAgent(page) {
+  await page.evaluate(async setup => {
+    const { saveTabByokSetup } = await import("/runtime/byok.js");
+    saveTabByokSetup(setup);
+  }, { key: KEY, router: ROUTER, model: MODEL });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(expected => window.__nsweb?.engine.top?.llm?.baseUrl === expected,
+    PROVIDER_CHAT.slice(0, -"/chat/completions".length), { timeout: 15000 });
 }
 
 async function truthFor(page, cases) {
@@ -206,19 +213,29 @@ async function truthFor(page, cases) {
   }, cases);
 }
 
-async function runAgent(context, c) {
-  const page = await openSite(context);
+async function runAgent(page, c) {
   await page.evaluate(() => localStorage.removeItem("deadline-desk-shortlist"));
   await page.reload({ waitUntil: "networkidle" });
-  await ensureKey(page);
+  await page.waitForFunction(() => window.__nsweb?.engine.top?.llm?.baseUrl);
+  const activeRouter = await page.evaluate(() => window.__nsweb.engine.top.llm.baseUrl);
+  if (`${activeRouter.replace(/\/$/, "")}/chat/completions` !== PROVIDER_CHAT) {
+    throw new Error(`The agent tab did not retain its configured provider (active host: ${new URL(activeRouter).host})`);
+  }
   const calls = [];
-  page.on("request", r => { if (r.url().endsWith("/chat/completions")) calls.push({ req: r.postData() || "", res: null, r }); });
-  page.on("requestfinished", async r => {
-    const call = calls.find(x => x.r === r);
-    if (!call) return;
-    call.res = await (await r.response()).text().catch(() => "");
-    call.done = true;
-  });
+  function record(r) {
+    if (r.method() === "POST" && r.url().endsWith("/chat/completions")) {
+      calls.push({ req: r.postData() || "", r });
+    }
+  }
+  page.on("request", record);
+  try {
+    return await measureAgent(page, c, calls);
+  } finally {
+    page.off("request", record);
+  }
+}
+
+async function measureAgent(page, c, calls) {
   const before = (await page.locator("#ns-msgs").innerText().catch(() => "")).length;
   const t0 = Date.now();
   await page.locator("#ns-input").fill(c.q);
@@ -226,7 +243,6 @@ async function runAgent(context, c) {
   await page.waitForTimeout(4000);
   await page.waitForFunction(() => document.querySelector(".ns-inputbar")?.dataset.turnActive === "false", null, { timeout: 180000 }).catch(() => console.log("turn timeout", c.id));
   await page.waitForTimeout(1500);
-  for (let i = 0; i < 20 && calls.some(x => !x.done); i += 1) await page.waitForTimeout(250);
   const seconds = (Date.now() - t0) / 1000;
   const msgs = await page.locator("#ns-msgs").innerText().catch(() => "");
   let answer = msgs.slice(before);
@@ -235,15 +251,19 @@ async function runAgent(context, c) {
   const shortlist = await page.evaluate(() => JSON.parse(localStorage.getItem("deadline-desk-shortlist") || "[]"));
   let promptChars = 0, completionChars = 0, promptTokens = 0, completionTokens = 0, measured = true;
   const perCall = [];
-  for (const call of calls) {
-    const u = usageFromSse(call.res || '');
+  const expectedRoute = calls.length > 0 && calls.every(call => call.r.url() === PROVIDER_CHAT
+    && JSON.parse(call.req).model === MODEL);
+  const responses = await Promise.all(calls.map(call => call.r.response()));
+  const providerOk = expectedRoute && responses.every(response => response?.ok() === true);
+  for (const [index, call] of calls.entries()) {
+    const responseText = await responses[index]?.text().catch(() => "");
+    const u = usageFromSse(responseText || "");
     promptChars += call.req.length;
     completionChars += u.completionChars;
     perCall.push({ reqChars: call.req.length, completionChars: u.completionChars, promptTokens: u.usage?.prompt_tokens ?? null, completionTokens: u.usage?.completion_tokens ?? null });
     if (u.usage) { promptTokens += u.usage.prompt_tokens || 0; completionTokens += u.usage.completion_tokens || 0; } else measured = false;
   }
-  await page.close();
-  return { answer: answer.trim(), shortlist, seconds, perCall, modelCalls: calls.length, promptChars, completionChars, promptTokens, completionTokens, measured };
+  return { answer: answer.trim(), shortlist, seconds, perCall, providerOk, modelCalls: calls.length, promptChars, completionChars, promptTokens, completionTokens, measured };
 }
 
 async function runBaseline(c, pageText, state) {
@@ -255,24 +275,40 @@ async function runBaseline(c, pageText, state) {
       { role: "user", content: `PAGE TEXT:\n${pageText}\n\nQUESTION: ${c.q}` },
     ],
   };
-  const resp = await fetch(`${ROUTER}/chat/completions`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` }, body: JSON.stringify(body) });
+  const resp = await retryUpstream(() => fetch(PROVIDER_CHAT, {
+    method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
+    body: JSON.stringify(body), signal: AbortSignal.timeout(90000),
+  }), response => response.status, response => response.body?.cancel());
   const j = await resp.json().catch(() => ({}));
   const answer = j.choices?.[0]?.message?.content || `HTTP ${resp.status} ${JSON.stringify(j).slice(0, 200)}`;
-  return { answer, shortlist: null, seconds: (Date.now() - t0) / 1000, modelCalls: 1, promptChars: JSON.stringify(body).length, completionChars: answer.length,
+  return { answer, shortlist: null, providerOk: resp.ok && Boolean(j.choices?.length), seconds: (Date.now() - t0) / 1000, modelCalls: 1, promptChars: JSON.stringify(body).length, completionChars: answer.length,
     promptTokens: j.usage?.prompt_tokens || 0, completionTokens: j.usage?.completion_tokens || 0, measured: Boolean(j.usage) };
 }
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await context.route(PROVIDER_CHAT, async route => {
+    if (route.request().method() !== "POST") return route.continue();
+    try {
+      const response = await retryUpstream(
+        () => route.fetch({ timeout: 90000, maxRedirects: 0 }),
+        result => result.status(), result => result.dispose(),
+      );
+      await route.fulfill({ response });
+      await response.dispose();
+    } catch {
+      await route.abort();
+    }
+  });
   const first = await openSite(context);
+  if (ARMS.includes("agent")) await configureAgent(first);
   const state0 = await first.evaluate(async () => (await import("/js/board.js")).Board.publicState());
   const cases = buildCases(state0.today);
   const { out, titles, state } = await truthFor(first, cases);
   for (const c of cases) c.truth = out[c.id];
   // The baseline reads the board itself: the count line and every card, without the assistant panel.
   const pageText = await first.evaluate(() => ["#board-heading", "#calls-count", "#calls-list"].map(s => document.querySelector(s)?.innerText || "").join("\n"));
-  await first.close();
   console.log(`today ${state.today}, open calls ${state.openCalls}, cases ${cases.length}, model ${MODEL || "(site default)"}, page text ${pageText.length} chars`);
 
   // REUSE=<results file> takes an arm's answers from an earlier run of the same day instead of
@@ -288,12 +324,14 @@ async function runBaseline(c, pageText, state) {
         if (old) {
           const { pass, detail, arm: a, id, kind, q, presented, ...rest } = old;
           r = rest;
-        } else r = arm === "agent" ? await runAgent(context, c) : await runBaseline(c, pageText, state);
+        } else r = arm === "agent" ? await runAgent(first, c) : await runBaseline(c, pageText, state);
       } catch (e) {
         r = { answer: `ERROR ${scrub(e.message).split("\n")[0]}`, shortlist: null, seconds: 0, modelCalls: 0, promptChars: 0, completionChars: 0, promptTokens: 0, completionTokens: 0, measured: false };
       }
-      const presented = c.kind === "filter" && JUDGE_MODEL ? await presentedCalls(c, r.answer, titles) : null;
-      const s = score(c, r.answer, titles, r.shortlist, presented);
+      const presented = c.kind === "filter" && JUDGE_MODEL && r.providerOk ? await presentedCalls(c, r.answer, titles) : null;
+      const s = r.providerOk === false || (!old && r.providerOk !== true)
+        ? { pass: false, detail: { error: r.answer.startsWith("ERROR ") ? r.answer : "model response unavailable or route/model mismatch" } }
+        : score(c, r.answer, titles, r.shortlist, presented);
       results.push({ arm, id: c.id, kind: c.kind, q: c.q, pass: s.pass, detail: s.detail, presented, ...r, answer: scrub(r.answer) });
       console.log(`${arm} ${c.id} ${s.pass ? "PASS" : "FAIL"} ${r.seconds.toFixed(1)}s calls=${r.modelCalls} tok=${r.promptTokens}+${r.completionTokens} ${s.pass ? "" : JSON.stringify(s.detail)}`);
     }

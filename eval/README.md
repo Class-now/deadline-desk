@@ -16,7 +16,7 @@ not written down anywhere: the script imports `js/board.js` in the page and call
 
 Two arms answer the same questions with the same model:
 
-- **agent**: the site's assistant in a headless browser, one fresh page per question.
+- **agent**: the site's assistant in a headless browser, with a fresh document and shortlist per question.
 - **pasted page**: the same model with no tools, given today's date and the text of the
   board (the count line and all cards). This is what a visitor gets by pasting the page
   into a chatbot.
@@ -57,6 +57,19 @@ Model `alibaba/qwen3.8-flash` through Otari, 41 open calls on the board.
 
 The answers, scores and per-call sizes of each run are in `results/`.
 
+## Follow-up schedules
+
+`node eval/follow-ups.cjs` opens a fresh chat for each buffer from 2 to 6 days, asks four
+setup questions, then asks for Codegeist 2026's start, draft and submit dates. It verifies
+that the answer contains all three dates from `Board.planCalls`, that this turn calls
+`website_find_calls` and `website_plan_calls`, and that the earlier refusal changes
+nothing in the shortlist. The first four buffers passed through the publisher-funded
+route on 2026-12-05. That visitor's daily allowance ran out during the sixth-day case.
+The same case passed on the normal bring-your-own-key route using Gemini 3.5 Flash.
+
+The default is the publisher-funded route. An Otari `LLM_KEY` selects the BYOK route;
+`BUFFERS=6`, `MODEL`, `SITE_URL` and `PLAYWRIGHT` are optional.
+
 ## Run it
 
 ```
@@ -65,5 +78,7 @@ LLM_KEY=<your key> MODEL=alibaba/qwen3.8-flash node eval/run-eval.cjs
 ```
 
 `ROUTER` (default Otari), `SITE_URL`, `ARMS=agent,baseline`, `ONLY=f01,p02`, `JUDGE_MODEL`
-and `TAG` are optional. The key is read from the environment and is not written to the
-results.
+and `TAG` are optional. Both arms use the same explicitly selected provider and model.
+The harness retries transient upstream 502, 503 and 504 responses on that provider
+without changing the model. The key stays in the evaluation browser and is excluded
+from the recorded results.

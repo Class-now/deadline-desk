@@ -735,6 +735,15 @@ test("show_calls changes the list on the page", AgentifiedSiteTest.testShowCalls
 test("the write tool changes the shortlist and refuses duplicates and unknown IDs", AgentifiedSiteTest.testWriteActionChangesState);
 test("plan_shortlist works back from deadlines and flags clashes", AgentifiedSiteTest.testPlanFlagsClashes);
 test("every call names its official link and when it was checked, and goes stale after 7 days", AgentifiedSiteTest.testEveryCallSaysWhenItWasChecked);
+test("date-only cutoffs flag the organizer's rule without displaying the estimated time", () => {
+  const postal = Board.summary(CALLS.find(call => call.id === "dazai-prize"));
+  assert.match(postal.deadlineLabel, /Dec 10, 2026.*postmark deadline/);
+  assert.doesNotMatch(postal.deadlineLabel, /23:59/);
+  const plan = Board.planCalls([postal.id]).steps[0];
+  assert.equal(plan.deadlineLabel, postal.deadlineLabel);
+  const exact = Board.summary(CALLS.find(call => call.id === "underwater-noise"));
+  assert.match(exact.deadlineLabel, /20:30/);
+});
 test("the page's own filter form follows the same rules", AgentifiedSiteTest.testPageFormUsesTheSameRules);
 test("the page has no template text left", AgentifiedSiteTest.testAssistantSectionIsFilledIn);
 test("the consent card gets focus, and focus then returns to the chat", AgentifiedSiteTest.testConsentFocusesTheCardThenTheChat);

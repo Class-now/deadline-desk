@@ -160,9 +160,8 @@ plain JSON answers). Two read-only tools, backed by the same `js/board.js` the p
 curl -s https://deadline-desk-agent.pages.dev/api/mcp -H "Content-Type: application/json"   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"find_open_calls","arguments":{"category":"hackathon","withinDays":28}}}'
 ```
 
-This site calls no partner sites. Two sites call it: [Spare Hours](https://spare-hours-agent.pages.dev/)
-(my own reference caller, on its own origin) and [BacaJelas](https://bacajelas-agentic.web.app/)
-(another team's reading site, which lists Deadline Desk in its `links.json`).
+[Spare Hours](https://spare-hours-agent.pages.dev/) is the live reference caller on a
+separate origin. Its visitor approves the connection before the browser calls Deadline Desk.
 
 ## Privacy
 
