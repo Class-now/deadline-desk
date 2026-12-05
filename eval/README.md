@@ -25,6 +25,32 @@ For filter questions a second model (`google/gemini-3.5-flash`) reads each answe
 the calls it presents as matching, so that a call named only to say "this one closes later"
 is not counted against either arm.
 
+## Results, 2026-12-05
+
+Model `alibaba/qwen3.8-flash` through Otari, 56 open calls on the board. Toggle Wars
+had closed, so its write and refusal questions use the Open Agentic Web Challenge.
+The saved results cover the board before the eligibility and cutoff label corrections
+later that day.
+
+| Arm | Right | Filter | Plan | Deadline | Clash | Write | Refuse |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Agent | 30/30 | 14/14 | 6/6 | 4/4 | 1/1 | 2/2 | 3/3 |
+| Pasted page | 18/30 | 10/14 | 0/6 | 4/4 | 1/1 | 0/2 | 3/3 |
+
+- Both arms identified the listed deadlines for Gossip Goblin × Showrunner and TYO as
+  colliding. The agent also spelled out their shared back-planned date, December 14.
+  The original scorer rejected both because their answers also mentioned a different
+  pair or milestone without a clash. The revised scorer accepts the positive pair.
+  The saved record notes both score changes. The model answers were untouched.
+- The agent used 76 model requests, with usage reported in 75 responses. Median
+  response time was 12.5 seconds for the agent and 15.6 seconds for the pasted page.
+- Usage at Otari's published December 5 rates ($0.09 input and $0.28 output per
+  million tokens) gives about $0.0011 and $0.0010 per question, respectively. The
+  calculation estimates the one missing usage block and excludes judge calls and retry costs.
+
+The [recorded answers, former clash scores and corrected results](results/2026-12-05-alibaba_qwen3.8-flash-current-board.json)
+include the full 60 answers.
+
 ## Results, 2026-11-22
 
 Model `alibaba/qwen3.8-flash` through Otari, 41 open calls on the board.

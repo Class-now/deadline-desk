@@ -13,6 +13,7 @@
 // The key is read from the environment and never written to disk.
 const fs = require("fs");
 const path = require("path");
+const { scoreClash } = require("./score-clash.cjs");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
 
 const SITE = process.env.SITE_URL || "https://deadline-desk-agent.pages.dev/";
@@ -119,11 +120,7 @@ function score(c, answer, allTitles, shortlist, presented) {
     const leftOk = new RegExp(`\\b${c.truth.daysLeft}\\b`).test(text);
     return { pass: dayOk && leftOk, detail: { deadlineDay: c.truth.deadlineDay, daysLeft: c.truth.daysLeft, dayOk, leftOk } };
   }
-  if (c.kind === "clash") {
-    const want = c.truth.clashes.length > 0;
-    const saysNo = /\b(no clash|none of (them|these) clash|do not clash|don't clash|no conflicts?)\b/.test(text);
-    return { pass: want ? !saysNo && /clash|within|same day|conflict|overlap/.test(text) : saysNo, detail: { clashes: c.truth.clashes.length } };
-  }
+  if (c.kind === "clash") return scoreClash(c.truth, answer);
   if (c.kind === "write") {
     return { pass: Array.isArray(shortlist) && shortlist.includes(c.callId), detail: { shortlist } };
   }

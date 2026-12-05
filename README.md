@@ -42,20 +42,18 @@ then sends the key straight to the provider (`llm_router.byok_router`), never to
 
 ## Measured
 
-30 questions to the hosted assistant with a real model (`alibaba/qwen3.8-flash` through
-Otari), each answer checked against what the page's own `Board` code returns at that
-moment (2026-11-22, [eval/](eval/README.md)):
+On December 5, 2026, both arms answered 30 questions about the same 56 open calls.
+Both used `alibaba/qwen3.8-flash` through Otari. The scoring compares the requested
+results with the board's own code.
 
-| | Right | Cost per question |
-|---|---|---|
-| The site's assistant, run 1 | 30 / 30 | about $0.0015 |
-| The site's assistant, run 2 | 29 / 30 | about $0.0015 |
-| Same model, no tools, the board's text pasted in | 18 / 30 (18 of the 22 it could answer from text) | about $0.0011 |
+| Approach | Right | Median answer time | Estimated model cost per question |
+|---|---:|---:|---:|
+| Deadline Desk with site actions | 30 / 30 | 12.5 seconds | $0.0011 |
+| Same model with the board's text | 18 / 30 | 15.6 seconds | $0.0010 |
 
-The one miss: asked for "writing contests", the assistant also listed two poetry calls and
-an essay prize, labelled as such. The pasted-page misses were date windows, prize
-thresholds and categories, which the assistant leaves to the page's code. Median answer
-time 19 seconds.
+The assistant also returned all three dates from a fresh plan in five follow-up
+conversations across the publisher-funded and BYOK routes. See [the evaluation log](eval/README.md)
+for the scoring criteria, sample and model cost calculation.
 
 ## Where each fact comes from
 
@@ -184,7 +182,7 @@ Then open http://127.0.0.1:8080/. Tests (no LLM is called):
 
 ```shell
 node skills/agentify-website/scripts/build_network.mjs <this folder>/deadline_desk.hocon --manifest <this folder>/agent-manifest.json --check
-node --test <this folder>/tests/agentified.test.mjs <this folder>/tests/mcp.test.mjs
+node --test "<this folder>/tests/*.test.mjs"
 ```
 
 ## Files
